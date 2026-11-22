@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Icons
 
 The icons of Nexus, and where each is used. Written by `tools/make_icons.py`: change the listing there and run it.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 # The repo is worked on from both Linux and Windows. Every text file is LF in the repository and in the working tree
 # on both systems, whatever core.autocrlf says (Git for Windows sets it to true): scripts, units and .desktop files
 # must reach the board with LF, and nothing shows up as changed only because the checkout moved between systems.

@@ -1,3 +1,24 @@
+Changelog: 22-11-2026 15:55:10
+
+Added. Every text file opens with its SPDX-License-Identifier line now, in the comment of its format.
+tools/tests/test_spdx.py checks it on every run and names each file that may go without, with the reason: license texts,
+files the tools read as one value, CHANGELOGs, JSON, other projects' files and recorded test data. An app under another
+license keeps its own line. tools/make_design.py writes the line into DESIGN.md and its color samples, and
+tools/make_icons.py into ICONS.md and the Windows Portable Suite's ICONS.md.
+
+Changelog: 20-11-2026 20:57:50
+
+Fixed. CLAUDE.md is the generic one that every suite shares (owner, 20-11-2026), the same file as in bc250-bazzite and bazzite-console.
+
+Changelog: 16-11-2026 19:11:05
+
+Fixed. CLAUDE.md describes Nexus as it is now: the Bazzite Console Suite and the BC250 Bazzite Suite are
+standalone twins with their own copies of the tools, core and the dev apps, so Nexus's tooling serves the Windows
+Portable Suite alone. It points to the Bazzite Console Suite's CLAUDE.md too, says the Nexus page documents Nexus's
+own tooling, and speaks of devices where it spoke of boards. MIGRATION.md is whole again: a change on 12-11-2026
+had replaced it with its first section, which dropped the backlog, the roadmap, the decisions and the notes of
+before. The version of 11-11-2026 is back, with the sections written since on top.
+
 Changelog: 15-11-2026 00:01:07
 
 Breaking. The BC250 Bazzite Suite left Nexus for a repository of its own, github.com/RobertoTorino/bc250-bazzite

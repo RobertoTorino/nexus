@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Design
 
 The colors of Nexus, core's themes and the Windows Portable Suite, where they are defined and what they are for. Text colors show a sample sentence in that

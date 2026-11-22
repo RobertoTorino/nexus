@@ -236,7 +236,7 @@ def table(header: str, rows) -> list[str]:
 
 def build(root: Path = ROOT) -> str:
     """ICONS.md's text, from the data above."""
-    out = ["# Icons", "",
+    out = ["<!-- SPDX-License-Identifier: GPL-3.0-or-later -->", "", "# Icons", "",
            "The icons of Nexus, and where each is used. Written by `tools/make_icons.py`: change the listing there and "
            "run it.\nEach suite lists its own icons in its own repository's `ICONS.md`.", "",
            "## Nexus", "", "### The Nexus icon", ""]
@@ -251,7 +251,7 @@ def build(root: Path = ROOT) -> str:
 
 def build_windows_portable(root: Path = ROOT) -> str:
     """The Windows Portable Suite's own ICONS.md (windows-portable/ICONS.md), its paths from the suite's folder."""
-    out = ["# Icons", "",
+    out = ["<!-- SPDX-License-Identifier: GPL-3.0-or-later -->", "", "# Icons", "",
            "The icons of the Windows Portable Suite, and where each is used. Written by the Nexus tools' "
            "`make_icons.py`\n(`../tools/` in the Nexus checkout the suite is in): change the listing there and run "
            "it. The paths are relative to\nthis repository's root.", "",
