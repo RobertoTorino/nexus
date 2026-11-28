@@ -1,3 +1,9 @@
+Changelog: 27-11-2026 02:04:29
+
+Added. The development machine page of the wiki says how to start the previous Bazzite version once.
+Bazzite's grub.cfg never reads the choice of grub2-reboot, so the text gives the custom.cfg that applies it. Tested on the BC-250 on 27-11-2026 (owner, 27-11-2026). It also says that each Bazzite version
+keeps its own /etc.
+
 Changelog: 22-11-2026 15:55:10
 
 Added. Every text file opens with its SPDX-License-Identifier line now, in the comment of its format.
