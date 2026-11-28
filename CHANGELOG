@@ -1,3 +1,7 @@
+Changelog: 28-11-2026 16:17:39
+
+Fixed. tools/ci-local.sh names each job when it ends (owner, 28-11-2026). Before, the lines came in the list's order, so a long job held back the lines of the jobs after it.
+
 Changelog: 28-11-2026 13:04:48
 
 Fixed. The local CI image (tools/ci-local/Containerfile) has libva2 and libva-drm2, as GitHub's runner has once tools/ci-qt-libs.sh ran.

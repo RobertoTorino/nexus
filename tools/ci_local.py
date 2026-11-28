@@ -305,7 +305,10 @@ def main(argv: list[str]) -> int:
         print(f"not run: {', '.join(left)}, which this push does not start on GitHub (--all runs them)", flush=True)
     results: list[Result] = []
     with concurrent.futures.ThreadPoolExecutor(workers) as pool:
-        for result in pool.map(lambda j: run_job(j, base), jobs):
+        # Each job's line as it ends (owner, 28-11-2026): in the list's order a long job held back the lines of the
+        # jobs after it, and they came at once.
+        futures = [pool.submit(run_job, j, base) for j in jobs]
+        for result in (f.result() for f in concurrent.futures.as_completed(futures)):
             results.append(result)
             mark = "skip" if result.skipped else "ok  " if result.ok else "FAIL"
             print(f"  {mark} {result.job:45s} {result.seconds:6.1f} s"

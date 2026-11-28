@@ -246,6 +246,7 @@ every change staged, as the commit will have it.
 Without job names it runs only the workflows GitHub starts for the push: those whose `paths` match a file that differs
 from `origin/main`, counting what is not committed yet; `ci-nexus.yml` runs for every push. The workflows of a suite
 in a repository of its own are not run here.
+Each job's line shows when the job ends, with the seconds it ran.
 The push commands Nexus Release Tool shows run it first (`tools/ci-local.sh && git push`): no push when a job fails.
 
 On Windows it runs in podman's machine, a small Fedora in WSL that reaches the checkout under `/mnt/c`. Install
