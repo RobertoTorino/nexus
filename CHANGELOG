@@ -1,3 +1,8 @@
+Changelog: 28-11-2026 13:04:48
+
+Fixed. The local CI image (tools/ci-local/Containerfile) has libva2 and libva-drm2, as GitHub's runner has once tools/ci-qt-libs.sh ran.
+Without them, ci-qt-libs.sh tried to install them in the container, which has no sudo, and every pytest job of tools/ci-local.sh failed.
+
 Changelog: 28-11-2026 12:51:44
 
 Fixed. CI Nexus installs libva and libva-drm for Qt Multimedia, beside libpulse (tools/ci-qt-libs.sh --pulse).
