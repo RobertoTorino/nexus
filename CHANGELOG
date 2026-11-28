@@ -1,3 +1,10 @@
+Changelog: 28-11-2026 12:51:44
+
+Fixed. CI Nexus installs libva and libva-drm for Qt Multimedia, beside libpulse (tools/ci-qt-libs.sh --pulse).
+PyQt6-Qt6 6.12.1 links Qt Multimedia to them, and the runner lacks them.
+So the dev/demo job failed on 28-11-2026 when its tests imported QMediaPlayer.
+The suites' copy of the script has done this since.
+
 Changelog: 28-11-2026 11:23:27
 
 Fixed. tools/backlog.py prints nothing when MIGRATION.md is not there, as it does with nothing on hold.
