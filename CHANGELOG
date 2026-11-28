@@ -1,3 +1,11 @@
+Changelog: 28-11-2026 11:23:27
+
+Fixed. tools/backlog.py prints nothing when MIGRATION.md is not there, as it does with nothing on hold.
+MIGRATION.md was removed on 28-11-2026, so CI's tools job failed in tools/tests/test_backlog.py.
+The test of the real file now skips when the checkout has none.
+The weekly Backlog workflow then finds nothing on hold and changes nothing.
+.claude/releases.md points to ACTION-LIST.md for the plans.
+
 Changelog: 27-11-2026 02:04:29
 
 Added. The development machine page of the wiki says how to start the previous Bazzite version once.

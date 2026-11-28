@@ -6,6 +6,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import backlog  # noqa: E402
@@ -54,7 +56,14 @@ def test_nothing_on_hold_prints_nothing(tmp_path, capsys):
     assert capsys.readouterr().out == ""
 
 
+def test_no_file_prints_nothing(tmp_path, capsys):
+    assert backlog.main(["--file", str(tmp_path / "MIGRATION.md")]) == 0
+    assert capsys.readouterr().out == ""
+
+
 def test_the_real_backlog_reads():
-    """MIGRATION.md itself: whatever is on hold there, each item has a title and a section."""
+    """MIGRATION.md itself, when the checkout has one: whatever is on hold there, each item has a title and a section."""
+    if not (SUITE / "MIGRATION.md").is_file():
+        pytest.skip("this checkout has no MIGRATION.md")
     found = backlog.items((SUITE / "MIGRATION.md").read_text(encoding="utf-8"))
     assert all(item.title and item.section for item in found)

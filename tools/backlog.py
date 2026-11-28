@@ -9,7 +9,7 @@ An item is the list entry (or paragraph) a line saying "on hold" belongs to: it 
 "- " or "1. " above it, or after the blank line above it. Each item is listed once, under its section, with its title
 (the bold text it starts with) or else its first words, and a link to its line on GitHub. The weekly workflow
 .github/workflows/backlog.yml opens or updates the "Backlog review" issue with it; with no item on hold it prints
-nothing. Nothing is changed here."""
+nothing, and so it does when the file is not there. Nothing is changed here."""
 
 from __future__ import annotations
 
@@ -92,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="The items on hold in MIGRATION.md, as Markdown.")
     parser.add_argument("--file", type=Path, default=SOURCE)
     args = parser.parse_args(argv)
+    if not args.file.is_file():
+        return 0
     sys.stdout.write(body(items(args.file.read_text(encoding="utf-8"))))
     return 0
 

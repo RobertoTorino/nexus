@@ -1,3 +1,7 @@
+Changelog: 28-11-2026 11:51:20
+
+Fixed. The Check again button's icon is drawn 1.5 pixels heavier, so it matches the bold Fix beside it (owner, 28-11-2026).
+
 Changelog: 15-11-2026 00:01:07
 
 Breaking. The BC250 Bazzite Suite's dependency catalog (catalogs/bc250-bazzite.toml) and its apps' emulators and

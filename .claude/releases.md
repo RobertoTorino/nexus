@@ -17,8 +17,8 @@ suite never holds up the other's release. A suite of this repository takes part 
 its release workflow has `workflow_call`; none does now. A suite in a repository of its own (the Windows Portable
 Suite, owner 13-11-2026; the BC250 Bazzite Suite, standalone with its own tools, 14-11-2026) is not on the Nexus
 release and not in this repository's Nexus Release Tool: it is released in its repository, by its own `release.yml` (started by hand with the
-release commit, or by a tag). A tag pushed by hand still releases that one app or portal. The plan and its
-stages are in MIGRATION.md.
+release commit, or by a tag). A tag pushed by hand still releases that one app or portal. Plans are in
+`ACTION-LIST.md` in the workspace root.
 
 The owner does every step of a release; Claude does none of them, and doesn't offer to:
 
