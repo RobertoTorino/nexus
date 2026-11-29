@@ -1,3 +1,8 @@
+Changelog: 29-11-2026 12:45:26
+
+Added. tools/new_app.py writes the Windows Portable Suite's platform badge, "ROG Xbox Ally X · Windows", in a new
+app's README (owner, 29-11-2026). Nexus's own READMEs have no platform badge.
+
 Changelog: 28-11-2026 16:17:39
 
 Fixed. tools/ci-local.sh names each job when it ends (owner, 28-11-2026). Before, the lines came in the list's order, so a long job held back the lines of the jobs after it.

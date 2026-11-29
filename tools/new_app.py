@@ -1284,6 +1284,7 @@ W_README_MD = r'''<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 ![Status: Beta](https://img.shields.io/badge/status-Beta-f5a524)
 [![CI](https://github.com/RobertoTorino/windows-portable/actions/workflows/ci.yml/badge.svg)](https://github.com/RobertoTorino/windows-portable/actions/workflows/ci.yml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
+![Platform: ROG Xbox Ally X · Windows](https://img.shields.io/badge/platform-ROG%20Xbox%20Ally%20X%20%C2%B7%20Windows-f5a524)
 
 # @APP_NAME@
 
