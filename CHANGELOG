@@ -1,11 +1,16 @@
+Changelog: 29-11-2026 20:46:27
+
+Fixed. The CHANGELOG entries no longer say who asked for a change, made a picture or owns a test device.
+The changes and the quoted requests stay as they were.
+
 Changelog: 29-11-2026 12:45:26
 
 Added. tools/new_app.py writes the Windows Portable Suite's platform badge, "ROG Xbox Ally X · Windows", in a new
-app's README (owner, 29-11-2026). Nexus's own READMEs have no platform badge.
+app's README. Nexus's own READMEs have no platform badge.
 
 Changelog: 28-11-2026 16:17:39
 
-Fixed. tools/ci-local.sh names each job when it ends (owner, 28-11-2026). Before, the lines came in the list's order, so a long job held back the lines of the jobs after it.
+Fixed. tools/ci-local.sh names each job when it ends. Before, the lines came in the list's order, so a long job held back the lines of the jobs after it.
 
 Changelog: 28-11-2026 13:04:48
 
@@ -30,7 +35,7 @@ The weekly Backlog workflow then finds nothing on hold and changes nothing.
 Changelog: 27-11-2026 02:04:29
 
 Added. The development machine page of the wiki says how to start the previous Bazzite version once.
-Bazzite's grub.cfg never reads the choice of grub2-reboot, so the text gives the custom.cfg that applies it. Tested on the BC-250 on 27-11-2026 (owner, 27-11-2026). It also says that each Bazzite version
+Bazzite's grub.cfg never reads the choice of grub2-reboot, so the text gives the custom.cfg that applies it. Tested on the BC-250 on 27-11-2026. It also says that each Bazzite version
 keeps its own /etc.
 
 Changelog: 22-11-2026 15:55:10
@@ -43,7 +48,7 @@ tools/make_icons.py into ICONS.md and the Windows Portable Suite's ICONS.md.
 
 Changelog: 20-11-2026 20:57:50
 
-Fixed. CLAUDE.md is the generic one that every suite shares (owner, 20-11-2026), the same file as in bc250-bazzite and bazzite-console.
+Fixed. CLAUDE.md is the generic one that every suite shares, the same file as in bc250-bazzite and bazzite-console.
 
 Changelog: 16-11-2026 19:11:05
 
@@ -57,7 +62,7 @@ before. The version of 11-11-2026 is back, with the sections written since on to
 Changelog: 15-11-2026 00:01:07
 
 Breaking. The BC250 Bazzite Suite left Nexus for a repository of its own, github.com/RobertoTorino/bc250-bazzite
-(owner, 14-11-2026: as the Bazzite Console Suite did), with its own copy of the tools, core and the Nexus apps, its
+(as the Bazzite Console Suite did), with its own copy of the tools, core and the Nexus apps, its
 own CI and releases, and its wiki at robertotorino.github.io/bc250-bazzite/; the old address under the Nexus page
 is gone. A clean cut: installed portals keep looking for releases here, and the boards install the portal again
 from the new repository. Its releases up to now stay on Nexus's Releases page. Gone from Nexus: bc250-bazzite/, the
@@ -109,7 +114,7 @@ Release 9.0.0. Brings the new suite windows-portable, acpi-v0.5.1, check-v2.1.1,
 
 Changelog: 14-11-2026 15:41:37
 
-Added. A check that the BC250 Bazzite Suite's wiki's Portal Tour keeps up with its portal (owner, 14-11-2026). bc250-bazzite/tools/record-tour.sh --wiki
+Added. A check that the BC250 Bazzite Suite's wiki's Portal Tour keeps up with its portal. bc250-bazzite/tools/record-tour.sh --wiki
 writes bc250-bazzite/tools/portal-tour.stamp, a fingerprint of what the video shows (the portal's code and pictures and the tour's
 script; the portal's version is left out, so a release does not count). bc250-bazzite/tools/portal_tour.py --check says whether
 the portal changed since, and tools/tests runs it, so the checks fail until the tour is recorded again with --wiki;
@@ -118,13 +123,13 @@ Portal page. The wiki's Development chapter has it.
 
 Changelog: 14-11-2026 15:00:58
 
-Breaking. tools/sounds/the_quiet_engine_remix_3min.mp3 is gone (owner, 14-11-2026): every suite's Portal Tour takes
+Breaking. tools/sounds/the_quiet_engine_remix_3min.mp3 is gone: every suite's Portal Tour takes
 the new remix, tools/sounds/the_quiet_engine_remix.ogg. The Windows Portable Suite's tour does from that suite's
 change of the same day; an older commit of that suite cannot record its tour on this Nexus without --music.
 
 Changelog: 14-11-2026 14:56:41
 
-Added. The BC250 Bazzite Suite's Portal Tour has the new remix under it (owner, 14-11-2026):
+Added. The BC250 Bazzite Suite's Portal Tour has the new remix under it:
 tools/sounds/the_quiet_engine_remix.ogg, three minutes long, in place of the_quiet_engine_remix_3min.mp3.
 bc250-bazzite/tools/portal_tour.py takes it by default (--music FILE for
 another); the app tours keep the_quiet_engine.mp3. The tour on the wiki's Portal Tour page is recorded again with it,
@@ -132,8 +137,7 @@ and the wiki's Development chapter names the track.
 
 Changelog: 14-11-2026 14:22:59
 
-Fixed. The BC250 Bazzite Suite's Sustainable icon is the Bazzite Console Suite's silver circuit board (owner,
-14-11-2026), as its Gaming icon is that suite's since 13-11-2026: the Sustainable apps' and the portal's CHANGELOGs
+Fixed. The BC250 Bazzite Suite's Sustainable icon is the Bazzite Console Suite's silver circuit board, as its Gaming icon is that suite's since 13-11-2026: the Sustainable apps' and the portal's CHANGELOGs
 have it.
 
 Added. Nexus Dashboard takes the place of the one that is open when it is started again (its CHANGELOG); the
@@ -151,7 +155,7 @@ checks the navigation against the portal's manifest.
 
 Changelog: 13-11-2026 21:08:01
 
-Breaking. The Bazzite Console Suite is standalone again and Nexus no longer knows it (owner, 13-11-2026: that
+Breaking. The Bazzite Console Suite is standalone again and Nexus no longer knows it (that
 repository is and stays standalone, with its own tooling; the entry of 13-11-2026 20:18:54 is undone). Gone: the
 suite's folder from `.gitignore` and from `tools/suites.py`'s `OWN_REPOSITORIES`, its wiki from `docs.yml`, the core
 of a suite's own (`core_dir()`, `own_core()`, and their use in `tools/stage_app.py`, `tools/build_release.py` and
@@ -195,7 +199,7 @@ Release 6.0.0. Brings wp-bios-v1.1.1, wp-datstat-v1.1.1, wp-hdcam-v1.1.1, wp-hdc
 Changelog: 13-11-2026 19:01:22
 
 Breaking. The Windows Portable Suite left Nexus for a repository of its own, github.com/RobertoTorino/windows-portable
-(owner, 13-11-2026: one repository per suite, the tooling kept in Nexus for every suite). Its folder
+(one repository per suite, the tooling kept in Nexus for every suite). Its folder
 `windows-portable/` is no longer in git here (`.gitignore` lists it), and its workflows `ci-windows-portable.yml`,
 `release-windows-portable.yml` and `upstream-windows-portable.yml` are removed: the suite has its own `ci.yml`,
 `release.yml` and `upstream.yml`. The suite keeps no copy of the tools. It is cloned into the Nexus checkout as
@@ -227,7 +231,7 @@ Release 5.0.0.
 
 Changelog: 13-11-2026 15:34:58
 
-Breaking. The Bazzite Console Suite left Nexus (owner, 13-11-2026: back to one repository per suite). Its folder
+Breaking. The Bazzite Console Suite left Nexus (back to one repository per suite). Its folder
 `bazzite-console/` and its workflows `ci-bazzite-console.yml` and `release-bazzite-console.yml` are removed. The
 shared workflows no longer name it: `docs.yml` builds no wiki for it, `release-nexus.yml` has no job for it,
 `nexus-index.yml` does not wait for its release workflow and `release.yml` no longer excludes `ps5-` tags.
@@ -259,7 +263,7 @@ Release 4.4.0. Brings ace-v2.1.0, acpi-v0.5.0, bios-v2.1.0, btpair-v0.2.0, cec-v
 
 Changelog: 12-11-2026 13:24:26
 
-Added. The BC250 Bazzite Suite (owner, 12-11-2026). Its portal: Files before Steam, two more shortcuts (Volume and
+Added. The BC250 Bazzite Suite. Its portal: Files before Steam, two more shortcuts (Volume and
 Screen), the status in three lines (the loads, the date and time, the weather) and a line at the bottom without "X /
 Menu key". Its apps: Escape and a controller's B close the window in all 30 (core's new exit_keys; not B in the two
 Remote Play apps, USB HD Control and System Overlay), and the six emulator managers have a tab Start game, which
@@ -274,13 +278,13 @@ Release 4.3.0. Brings acpi-v0.4.6, bios-v2.0.4, btpair-v0.1.1, cec-v2.0.4, check
 
 Changelog: 12-11-2026 11:02:25
 
-Fixed. The BC250 Bazzite Suite has the owner's new icons (12-11-2026): the suite's own (the portal's and the wiki's,
+Fixed. The BC250 Bazzite Suite has new icons (12-11-2026): the suite's own (the portal's and the wiki's,
 the purple circuit board redrawn) and those of the Gaming (a gray metal controller instead of the red one),
-Sustainable and Utilities categories (their circuit boards redrawn), from the owner's PNGs at 1024, 512, 256 and
+Sustainable and Utilities categories (their circuit boards redrawn), from new PNGs at 1024, 512, 256 and
 128 px. tools/sync_icons.py converted the category icons (WebP, the 128 px one PNG) and wrote the copies of the 27
 apps of those categories, their portal tiles and the three category tiles. The Gaming pictures are wider than high
 (1024 x 842 at the largest): each is centered on a transparent square of its width first, as the suite's icons must
-be square. The Graphics pictures the owner sent are the icon the suite already has, so it did not change. The other
+be square. The new Graphics pictures are the icon the suite already has, so it did not change. The other
 suites' icons are their own and did not change.
 
 Changelog: 12-11-2026 09:37:26

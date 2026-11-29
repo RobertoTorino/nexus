@@ -16,14 +16,14 @@ Version 2.0.0.
 Changelog: 13-11-2026 19:01:22
 
 Fixed. The first column lists the suites of Nexus's own repository only. A suite in a repository of its own, cloned
-into the checkout as its folder (the Windows Portable Suite, owner 13-11-2026), is not listed: the commits, tags and
+into the checkout as its folder (the Windows Portable Suite), is not listed: the commits, tags and
 releases the tool makes are Nexus's repository's, and that suite is released in its own. The tests build their
 sample Windows suite from copies of two of that suite's files in tests/fixtures/windows-suite/, and compare the
 copies with the suite's files while it is in the checkout.
 
 Changelog: 11-11-2026 22:19:14
 
-Fixed. GitHub status showed Up while an incident was still open (owner, 11-11-2026: the CI runs had waited in
+Fixed. GitHub status showed Up while an incident was still open (the CI runs had waited in
 queued for 45 minutes while GitHub worked through the Actions backlog). githubstatus.com puts its indicator back to
 All Systems Operational once an incident is being monitored, and the pill went by that indicator alone; an open
 incident now counts as a problem by itself, and the tooltip names each incident with its stage (monitoring).
@@ -31,20 +31,20 @@ incident now counts as a problem by itself, and the tooltip names each incident 
 Changelog: 07-11-2026 17:08:25
 
 Fixed. With the portal's version raised in a commit after its release was published, the steps showed the release
-on GitHub done and lit Device test for a draft no run had built (owner, 07-11-2026: wp-portal-v10.1.0 after the
+on GitHub done and lit Device test for a draft no run had built (wp-portal-v10.1.0 after the
 10.0.0 release; the device test downloaded nothing and the portal never showed). The draft a release run leaves is
 now read from portal/VERSION at the run's own commit, not the checkout's, so that release counts as over and Start
 new release is the step to do.
 
 Changelog: 06-11-2026 10:55:45
 
-Added. Run again in the workflow ticker (owner, 06-11-2026): while a run of the newest push has failed, it starts that
+Added. Run again in the workflow ticker: while a run of the newest push has failed, it starts that
 run's failed jobs again on the same commit (gh run rerun --failed) in the Commands tab. A run canceled for a later run
 of its workflow does not count.
 
 Changelog: 06-11-2026 01:49:21
 
-Fixed. Publish is pressed once (owner, 06-11-2026: it stayed lit after the release was published, so it was pressed
+Fixed. Publish is pressed once (it stayed lit after the release was published, so it was pressed
 twice): the command fetches the new portal tag right after gh release edit, so the step sees the release published
 as soon as the command ends, instead of after GitHub's runs were read again. The Nexus page's Releases chapter says
 so.
@@ -58,26 +58,26 @@ field only, the theme every app shares stays as it is.
 
 Changelog: 05-11-2026 21:14:15
 
-Fixed. A step whose command runs says so (owner, 05-11-2026: Push stayed lit during the push, which read as "push
+Fixed. A step whose command runs says so (Push stayed lit during the push, which read as "push
 again"): a teal ⋯ in place of the orange ▶, and its line says what runs and that the output is on the Commands
 tab; for Push them, that CI's jobs run here first (a couple of minutes on Linux), then git push. Its pill stays
 gray until the command ends, then the next step lights.
 
 Changelog: 05-11-2026 21:05:30
 
-Fixed. After a push the CI passes step sees GitHub's CI within seconds (owner, 05-11-2026: CI ran on GitHub while
+Fixed. After a push the CI passes step sees GitHub's CI within seconds (CI ran on GitHub while
 the step said it had no CI run yet): the look right after the push comes before GitHub has started the runs, and
 the next one came 5 minutes later. While the pushed HEAD has no run on GitHub, the build pill looks every 10 s.
 
 Changelog: 05-11-2026 20:58:16
 
-Fixed. Refresh says it is at it (owner, 05-11-2026: it seemed to do nothing, or to be very slow): its pill reads
+Fixed. Refresh says it is at it (it seemed to do nothing, or to be very slow): its pill reads
 "Refreshing…", with the busy cursor while the checkout is read, until GitHub's runs are in, then "Refreshed" with
 the time. A refresh takes a second or two: about 0.6 s for the checkout, 1.3 s for GitHub's runs.
 
 Changelog: 05-11-2026 20:41:56
 
-Breaking. A Nexus release is of the suite ticked in the Portals column, and only it (owner, 05-11-2026: the Windows
+Breaking. A Nexus release is of the suite ticked in the Portals column, and only it (the Windows
 draft, waiting for its device test on the handheld, held up the board's next release). The Contents tab and Start
 take that suite's apps and portal (core and Nexus when they changed); Start passes it to release-nexus.yml as the
 suites input (-f suites=bc250-bazzite), so the run carries only that suite and its title says so ("Release Nexus:
@@ -86,13 +86,13 @@ release: its newest run, and only its own draft keeps it open, so the other suit
 new release back. A run started before (titled "Release Nexus") counts for every suite.
 
 Fixed. The Device test step says where the draft is tested when that is another system: "wp-portal-v8.2.0 is a
-draft: Device test on the handheld (Windows), then Publish when it works or Not OK." (owner, 05-11-2026: on the
+draft: Device test on the handheld (Windows), then Publish when it works or Not OK." (on the
 board Device test was gray, with no word why).
 
 Changelog: 05-11-2026 19:21:28
 
 Fixed. The portal choice of Device test and Publish holds only the portals that are still drafts: after one suite's
-Publish it moves to the next draft (owner, 05-11-2026: it stayed on portal-v15.2.0, so Publish published that one
+Publish it moves to the next draft (it stayed on portal-v15.2.0, so Publish published that one
 again and wp-portal-v8.2.0 stayed a draft).
 
 Changelog: 05-11-2026 13:42:23
@@ -112,8 +112,7 @@ Windows path needs.
 Changelog: 04-11-2026 14:09:55
 
 Fixed. A release lasts while one of its portal drafts waits for its device test, also when other work is pushed
-on top: Device test and Publish stay lit for it, and Start new release does not offer to replace it (owner,
-04-11-2026: a fix pushed before the Windows portal's device test, and NRT offered a new release). A draft marked
+on top: Device test and Publish stay lit for it, and Start new release does not offer to replace it (a fix pushed before the Windows portal's device test, and NRT offered a new release). A draft marked
 Not OK still ends it, so a new release can replace it.
 
 Fixed. Start and Fetch tags take the Nexus index's tag (nexus-v...) as GitHub has it: the index makes it anew on
@@ -123,7 +122,7 @@ tag".
 Changelog: 04-11-2026 10:54:41
 
 Breaking. Test on this board holds the board tests of a release alone: Test app updates, Test Portal release
-and Test withdrawal (owner, 04-11-2026: the release tool is the release). Test local apps (the suite's apps and
+and Test withdrawal (the release tool is the release). Test local apps (the suite's apps and
 wikis from the checkout, Wikis on the network) and Close issues moved to Nexus Dashboard, with their code
 (plan.launch_targets, portal_target, docs_targets, fetch_open_issues and the rest) and tests. Installer tests and
 Record portal tour are gone: the dashboard's Nexus Installer Tests and Portal video tour tiles do the same on the
@@ -132,7 +131,7 @@ still runs them all from PowerShell). The local apps' logs are no longer in ~/.c
 
 Changelog: 04-11-2026 02:05:35
 
-Added. The BC250 Bazzite Suite is on the Nexus release (owner, 04-11-2026: the same steps for every suite): the
+Added. The BC250 Bazzite Suite is on the Nexus release (the same steps for every suite): the
 suite whose tags have no prefix is on it when release.yml can be called (flow.on_nexus_release(), as
 tools/nexus_release.py reads it), so the Nexus release tab's steps, the Contents tab, the device test
 (check-release.sh draft on the board) and Publish work for it as for the Windows Portable Suite. With two suites
@@ -141,7 +140,7 @@ alone, which left core out once that suite's apps were all released on the curre
 
 Changelog: 04-11-2026 01:02:52
 
-Fixed. The CI passes step and Run CI again counted another suite's CI (owner, 04-11-2026: CI Windows Portable
+Fixed. The CI passes step and Run CI again counted another suite's CI (CI Windows Portable
 failed on the portal-v14.0.0 commit, over a core test that expects Linux's path masking, and the step said CI
 failed while the BC250 suite's CI and Nexus's had passed). They now follow the ticked suite's CI and Nexus's, as
 the ticker and the notifications do: a suite's releases wait for its own CI, never another suite's.
@@ -149,7 +148,7 @@ the ticker and the notifications do: a suite's releases wait for its own CI, nev
 Changelog: 04-11-2026 00:12:32
 
 Fixed. The CI passes step saw no CI run on a commit whose release started more runs than the header's page holds
-(owner, 04-11-2026: the release of 26 apps started 26 Release runs and as many Nexus index runs after the CI runs
+(the release of 26 apps started 26 Release runs and as many Nexus index runs after the CI runs
 on 899c722f, so the step said "GitHub has no CI run on this commit yet" while CI had passed). When that page is
 full and ends on a run of HEAD, the header now reads the rest of HEAD's runs from GitHub's list of that commit's
 runs, with an ETag of its own, so the CI runs under the page are seen, the GitHub pill counts every run of the
@@ -162,17 +161,17 @@ from GitHub, the runs on its tag, so every published release reads as ready.
 Changelog: 03-11-2026 17:05:01
 
 Fixed. The suite's check-release script run from the Commands line goes to a terminal window instead, and the
-output says why (owner, 03-11-2026: step 4 of Bump's commands, bc250-bazzite/tools/check-release.sh release
+output says why (step 4 of Bump's commands, bc250-bazzite/tools/check-release.sh release
 portal-v13.1.1, run on the line, asked for the sudo password through KDE's dialog at every one of the portal
 installer's 14 sudo calls, since the line has no terminal for sudo to remember the password in; in a terminal it
 asks once). The same for a pill that runs it (run_now) and for a Windows suite's check-release.ps1. The terminal starts in
-the line's folder (the checkout), since it opens in the home folder by itself (owner, 03-11-2026: "No such file or
+the line's folder (the checkout), since it opens in the home folder by itself ("No such file or
 directory"). Without a terminal to hand it to, the line says so (command_line.needs_terminal,
 CommandLine(terminal=)). The Nexus page's Releases chapter says so.
 
 Changelog: 03-11-2026 15:55:10
 
-Fixed. Bump portal pressed again with nothing new changes nothing and says so in a popup (owner, 03-11-2026: a
+Fixed. Bump portal pressed again with nothing new changes nothing and says so in a popup (a
 second Bump after the commit gave the portal's "Release 13.1.0. Pins bios-v1.0.1." entry a new time, so
 tag-release.sh refused the uncommitted portal, and bumped Nexus once more, 1.35.0 to 1.36.0, which had to be thrown
 away). When the portal is at the version chosen and the newest entry of its CHANGELOG is the one Bump would write,
@@ -181,8 +180,7 @@ tag). The Nexus page's Releases chapter says so.
 
 Changelog: 03-11-2026 12:57:20
 
-Fixed. Start new release and the Fetch tags pill only said that git fetch --tags failed (owner, 03-11-2026:
-nexus-v1.33.0 was tagged here on the commit before the one GitHub's release was published from, so git refused to
+Fixed. Start new release and the Fetch tags pill only said that git fetch --tags failed (nexus-v1.33.0 was tagged here on the commit before the one GitHub's release was published from, so git refused to
 move it, "would clobber existing tag", and the window gave no reason). The message now carries git's own words and,
 for a tag here that points to another commit than GitHub's, names the tag and gives the two commands that drop it
 and fetch again (git tag -d <tag>; git fetch --tags), GitHub's tag being the published one. flow.fetch_tags returns
@@ -192,7 +190,7 @@ page's release chapter says so.
 Changelog: 02-11-2026 01:47:18
 
 Added. Commit (the Nexus release tab) offers the portal bump when its manifest check would refuse the commit
-(owner, 02-11-2026: a suite's apps.toml had changed since its last portal release, an app removed, and the step
+(a suite's apps.toml had changed since its last portal release, an app removed, and the step
 only refused with the check's message; the bump was step 1's Apply or step 2's Bump portal). It asks per touched
 suite: the version step 2 would suggest (the portal's CHANGELOG entries count: a Breaking entry makes it major), or
 the least the check accepts, whichever is higher, and writes it with its CHANGELOG entry on a yes, then commits; a
@@ -215,7 +213,7 @@ button.
 Changelog: 01-11-2026 23:22:00
 
 Breaking. The git row under the tabs (git pull, git add, the commit message, Amend, git commit, git push, git tag)
-is gone (owner, 01-11-2026: a cleaner window; the Nexus release tab's steps had taken its work over). Commit your
+is gone (a cleaner window; the Nexus release tab's steps had taken its work over). Commit your
 changes and Push them commit and push, also for a suite that releases by tags; git tag is a button of step 1 (its
 app releases) and of step 2 (the portal's release), with the same checks as before. The Logs tab is gone: what a
 step writes shows in Commands under a line that names the step, with the commands' output, and goes into the day's
@@ -224,29 +222,29 @@ column which suite is ticked.
 
 Changelog: 01-11-2026 23:21:00
 
-Added. The Contents tab: what the release holds, a tab of its own after Nexus release (owner, 01-11-2026: with the
+Added. The Contents tab: what the release holds, a tab of its own after Nexus release (with the
 steps on one tab the table was squeezed on a small screen). The steps' pills keep one width, so each step's line
 has the room to be read. Every tab explains itself behind a round "i" in its first row (core's InfoButton) instead of
-a paragraph on top of the page (owner, 01-11-2026: an info symbol where space is limited).
+a paragraph on top of the page (an info symbol where space is limited).
 
 Changelog: 01-11-2026 23:20:00
 
 Fixed. The window reads the checkout with a handful of git processes per suite instead of two per app (plan.py's
 History: one git log from the tags' common ancestor, the files verified against the tags by their blob ids, the same
-answers as before; owner, 01-11-2026: "awfully slow", a refresh started some 135 git processes, 20 ms each on
+answers as before: "awfully slow", a refresh started some 135 git processes, 20 ms each on
 Windows), and a finished command that changed nothing in the checkout (HEAD, the last push, the working tree, the
 tags) does not read it again.
 
 Changelog: 01-11-2026 21:48:00
 
 Fixed. The ticker under the pills wraps its line when it is longer than the window is wide, instead of cutting it
-off at one line (owner, 01-11-2026: the end of the line was not visible).
+off at one line (the end of the line was not visible).
 
 Changelog: 01-11-2026 21:20:00
 
 Fixed. git pull (and the pull before git push) runs tools/git-setup.sh first, the checkout's git settings: the
 pre-push hook and the CHANGELOGs' merge driver, so a pull that brings in an entry from the other machine while an
-entry is written here no longer ends in a conflict (owner, 01-11-2026: "I have this every time").
+entry is written here no longer ends in a conflict ("I have this every time").
 
 Changelog: 01-11-2026 09:07:39
 
@@ -261,30 +259,29 @@ git makes master, so the clone checked out nothing) and they give git rebase a c
 
 Changelog: 31-10-2026 19:30:03
 
-Fixed. A release no longer needs anything by hand after the last one (owner, 31-10-2026: "this is not gonna work
+Fixed. A release no longer needs anything by hand after the last one ("this is not gonna work
 like this", with seven apps refused as already tagged and a push refused). Push brings in what GitHub has first
 (git pull --rebase --autostash), such as the release's Pin ... commit, so the pre-push hook no longer refuses it.
 Start new release fetches the tags and main, puts what came in under this checkout (catch_up()), reads the versions
-again and goes straight on to its question, without a second Start. The table keeps only versions the owner typed:
+again and goes straight on to its question, without a second Start. The table keeps only versions typed by hand:
 an offer made before the tags were fetched (5.3.0, already tagged) no longer stays as if typed.
 
 Changelog: 31-10-2026 15:27:28
 
-Fixed. Start new release fetches GitHub's tags first (owner, 31-10-2026: wp-portal-v6.2.0 was published, so tagged
+Fixed. Start new release fetches GitHub's tags first (wp-portal-v6.2.0 was published, so tagged
 on GitHub, but not fetched here; the tool still read 6.1.0 as the last portal release, took the VERSION 6.2.0 for
 the new one without a bump, and CI's check_manifest.py refused the release commit). New tags read the versions
 again and stop Start, so the table can be checked first; a failed fetch stops it too (flow.fetch_tags).
 
 Changelog: 30-10-2026 23:55:24
 
-Fixed. Step 9, Bring in the pin commit, lights as soon as GitHub has the release's Pin ... commit (owner,
-30-10-2026: every step showed done and its git pull could not be pressed, while the bottom bar's git pull (new) was
+Fixed. Step 9, Bring in the pin commit, lights as soon as GitHub has the release's Pin ... commit (every step showed done and its git pull could not be pressed, while the bottom bar's git pull (new) was
 lit). The steps counted only the commits git had fetched; they now also see a push on main that GitHub's runs name
 and this checkout lacks, as the bottom bar does.
 
 Changelog: 30-10-2026 22:44:13
 
-Fixed. Not OK shows that it was pressed (owner, 30-10-2026: "the not ok button does not seem to do anything"; it
+Fixed. Not OK shows that it was pressed ("the not ok button does not seem to do anything"; it
 only wrote a line in the output below): the Device test step turns red (!) with what comes next, fix, Commit your
 changes, Push them and Start new release once CI passes, until the fix is committed. It is kept in NRT's settings by
 the run (release/rejected), so a restart of NRT still shows it, and a run made again, whose draft is new, is not
@@ -292,7 +289,7 @@ marked. Device test and Publish stay at hand, for a Not OK pressed by mistake.
 
 Changelog: 30-10-2026 19:10:40
 
-Added. Step 4, CI passes, lights Run CI again when CI failed on the commit (owner, 30-10-2026: CI failed while GitHub's
+Added. Step 4, CI passes, lights Run CI again when CI failed on the commit (CI failed while GitHub's
 Actions were degraded): it starts the failed jobs of that commit's CI runs again (flow.failed_ci(), rerun_ci_command():
 gh run rerun --failed). The line says when to use it, GitHub's own trouble, and when to fix and commit instead.
 
@@ -300,12 +297,12 @@ Changelog: 30-10-2026 18:40:10
 
 Fixed. A draft portal left unpublished (Not OK, or NRT started again, which keeps nothing of its own: every step is read
 from git and GitHub) is said at step 7 while the fix goes through steps 1 to 5: "wp-portal-v5.0.0 is still a draft, not
-published: Start new release replaces it with a new one" (owner, 30-10-2026: after a restart the tab opened on a tree
+published: Start new release replaces it with a new one" (after a restart the tab opened on a tree
 that was not clean, without a word of the draft).
 
 Changelog: 30-10-2026 16:28:14
 
-Added. A Nexus release whose run failed gets its fix and starts again on it (owner, 30-10-2026: CI failed on the
+Added. A Nexus release whose run failed gets its fix and starts again on it (CI failed on the
 release commit; a second Start would have written every Release entry twice and moved Nexus's version on): while the
 release run failed, the steps go Commit your changes, Push them and CI passes for the fix, then step 6 lights Start
 again on this commit, which starts Release Nexus on HEAD (flow.restart_command()) with the release as it is written.
@@ -313,8 +310,7 @@ Resume run stays for a run that failed on something of GitHub's, on the same com
 
 Changelog: 30-10-2026 15:58:58
 
-Added. The Nexus release tab shows the release as nine numbered steps in their order, each with its pill (owner,
-30-10-2026: "if I open NRT I want to see exactly what has to be done in their logical sequence ... we make pills for
+Added. The Nexus release tab shows the release as nine numbered steps in their order, each with its pill ("if I open NRT I want to see exactly what has to be done in their logical sequence ... we make pills for
 them that can be clicked"): Get up to date (git pull), Commit your changes (a message and Commit: every change staged
 and committed after the suites' version and manifest checks), Push them, CI passes (read from GitHub's runs of the
 commit), Start new release, the release on GitHub (Stop run, Resume run), Device test, Publish (or Not OK) and Bring
@@ -325,7 +321,7 @@ Before, committing and pushing your own work was left to the git row at the bott
 
 Changelog: 30-10-2026 04:04:06
 
-Added. The Nexus release, the first tab (owner, 30-10-2026: "there is just one action in the tool to perform
+Added. The Nexus release, the first tab ("there is just one action in the tool to perform
 which is start new release"): it lists what the release holds (each changed app of a suite on the Nexus release, its
 portal, core, Nexus), with the version offered first and room to type another (auto: a portal's and Nexus's version,
 worked out when it is written). Start new release writes the release, commits it, pushes it and starts
@@ -335,7 +331,7 @@ it a release; Not OK leaves it a draft. The steps stay for the BC250 Bazzite Sui
 
 Changelog: 30-10-2026 03:25:12
 
-Breaking. Nexus Releases is now the Nexus Release Tool, NRT (owner, 30-10-2026): the folder dev/nrt/ (was
+Breaking. Nexus Releases is now the Nexus Release Tool, NRT: the folder dev/nrt/ (was
 dev/releases/), the package nexus_release_tool, the app id nexus-release-tool and tools/nrt.sh (was tools/release.sh).
 install.sh and install.ps1 remove the launcher, menu entry, Desktop icon and Start-menu shortcuts of the earlier name,
 and on Windows its icon and app ID; run the installer once again after the update. The app takes over the settings of
@@ -343,24 +339,22 @@ the earlier name the first time it starts.
 
 Changelog: 30-10-2026 01:16:05
 
-Fixed. The GitHub pill said Failed for a push whose runs all passed but one canceled Nexus index run (owner,
-30-10-2026: 1759427): GitHub cancels a waiting run of nexus-index.yml when a later one of the same concurrency group
+Fixed. The GitHub pill said Failed for a push whose runs all passed but one canceled Nexus index run (1759427): GitHub cancels a waiting run of nexus-index.yml when a later one of the same concurrency group
 comes, and each release run of a push starts one. A run canceled for a later run of its workflow on the same commit
 no longer counts (plan.superseded()): not in the pill, the notification or what a click opens; hover says "replaced
 by a later run". A canceled run nothing replaced still makes the push failed.
 
 Changelog: 29-10-2026 21:46:34
 
-Fixed. Test local apps shows the ticked suite's own wiki and the Nexus page, never another suite's (owner,
-29-10-2026: the BC250 Bazzite Suite's wiki sat under the Windows Portable Suite); a wiki keeps its port whichever suite
+Fixed. Test local apps shows the ticked suite's own wiki and the Nexus page, never another suite's (the BC250 Bazzite Suite's wiki sat under the Windows Portable Suite); a wiki keeps its port whichever suite
 is ticked. The Windows Portable Suite's portal is the first icon there now, started from the checkout as the BC250
-suite's is (owner, 29-10-2026: no local test for the Windows Portable Suite): plan.portal_target() finds a suite's
+suite's is (no local test for the Windows Portable Suite): plan.portal_target() finds a suite's
 portal package, not only bc250_portal, and its icon by the suite's folder.
 
 Changelog: 29-10-2026 21:37:16
 
 Fixed. Pin and Bump on the portal step are ordinary buttons, as Retract and Run, instead of the large header pills
-(owner, 29-10-2026: make them smaller).
+(make them smaller).
 
 Changelog: 29-10-2026 20:45:40
 
@@ -376,25 +370,25 @@ it stays greyed out now until they are committed ("Commit first"), then pushed.
 
 Changelog: 29-10-2026 00:15:57
 
-Added. Apply is a pill in the header beside Refresh, Apply over New app releases (owner, 28-10-2026); Pin and
+Added. Apply is a pill in the header beside Refresh, Apply over New app releases; Pin and
 Bump are pills too, Bump without the word portal. Step 2's
 portal and Nexus versions are two lines with the Bump pill beside them.
 
 Added. Apply is greyed out once it wrote the ticked releases, until another app is to be released or one is ticked by
-hand (owner, 28-10-2026); an app left unticked when it was pressed is not ticked again by the reload.
+hand; an app left unticked when it was pressed is not ticked again by the reload.
 
-Fixed. Step 2 was empty between step 1 and the app tags (owner, 28-10-2026: the apps to pin used to show, with Pin
+Fixed. Step 2 was empty between step 1 and the app tags (the apps to pin used to show, with Pin
 greyed out until they were built): it lists every app whose VERSION is not pinned with its checksum from Apply on,
 the not yet tagged ones as such, and Pin is greyed out until every ticked one is built.
 
 Changelog: 28-10-2026 23:22:28
 
 Fixed. Applying a release again, after a check stopped its commit, wrote a second "Release x.y.z." entry on top of the
-first (owner, 28-10-2026: Windows Portable Test and its portal each had "Release 1.3.0." twice): the same release now
+first (Windows Portable Test and its portal each had "Release 1.3.0." twice): the same release now
 replaces the newest entry, with the latest notes; another release or another kind of entry is added as before.
 
 Added. Every command the command line runs, the git buttons' too, is kept with its whole output and its exit code in
-~/.cache/nexus-releases/commands/commands-<date>.log (owner, 28-10-2026: only the commands were kept, so a release
+~/.cache/nexus-releases/commands/commands-<date>.log (only the commands were kept, so a release
 that went wrong could not be read back).
 
 Changelog: 28-10-2026 21:33:59
@@ -405,7 +399,7 @@ Nexus Releases' own check alone.
 
 Changelog: 28-10-2026 21:14:11
 
-Added. The Test on this board tab runs a Windows suite's tests on Windows (owner, 28-10-2026: on Windows Test app
+Added. The Test on this board tab runs a Windows suite's tests on Windows (on Windows Test app
 updates, Test Portal release, Test withdrawal and Installer tests were all off, "Linux only"). The buttons follow the
 ticked suite's own system: the BC250 suite's on Linux with its check-release.sh, the Windows Portable Suite's on
 Windows with its tools\check-release.ps1 (local, release, installer) in a PowerShell window. Record portal tour stays
@@ -413,7 +407,7 @@ the BC250 suite's, on Linux; a greyed-out button says on which system its tests 
 
 Changelog: 28-10-2026 18:30:12
 
-Added. A suite's release needs a Nexus release too (owner, 28-10-2026: Latest, the Nexus index, said v0.3.0
+Added. A suite's release needs a Nexus release too (Latest, the Nexus index, said v0.3.0
 while a suite had changed under it): the nexus row needs one when an app or a portal of any suite has a VERSION it
 did not have when the root VERSION last changed, tagged or about to be (plan.py: suite_releases), and says which.
 The version offered first counts a suite's release as minor and a new suite as major, with the root CHANGELOG's own
@@ -423,26 +417,25 @@ version (bump_nexus). Without notes, the Release entry names what the suites bri
 Changelog: 28-10-2026 16:36:06
 
 Fixed. The GitHub column of step 2's pin table, and the ready to pin notification, follow a suite's own release
-workflow too: a Windows Portable Suite tag showed no run seen while Release Windows Portable had built it (owner,
-28-10-2026; plan.py: is_release).
+workflow too: a Windows Portable Suite tag showed no run seen while Release Windows Portable had built it (plan.py: is_release).
 
 Changelog: 28-10-2026 15:18:36
 
 Fixed. git commit ran every suite's check_versions.py and check_manifest.py first, so a failing check of one suite
-held a commit of another (owner, 28-10-2026: the suites stand apart). It runs the checks of the suites the staged
+held a commit of another (the suites stand apart). It runs the checks of the suites the staged
 changes touch now, check_versions.py --nexus when none (plan.py: touched_suites, staged_suites, version_checks;
 manifest_checks takes the suites); its tooltip shows which.
 
 Changelog: 28-10-2026 14:32:15
 
 Fixed. A build that passed or failed was told about for every workflow of the push, so CI Windows Portable notified
-while the BC250 suite was released (owner, 28-10-2026): every push starts every suite's CI. The notifications now
+while the BC250 suite was released: every push starts every suite's CI. The notifications now
 follow the suite ticked in the Portals column, as the ticker does: its CI and releases and Nexus's own workflows.
 The GitHub pill still counts every run.
 
 Changelog: 28-10-2026 14:04:11
 
-Added. A git pull button, first in the git row (owner, 28-10-2026: a push from the other machine only showed as a
+Added. A git pull button, first in the git row (a push from the other machine only showed as a
 push that failed). It runs git pull --rebase --autostash in the Commands tab: what was pushed elsewhere, with this
 checkout's commits on top and its changes not committed yet kept. It reads git pull (2) when the remote's main, as
 last fetched, has two commits HEAD lacks (plan.py, behind), and git pull (new) when the GitHub pill's newest push
@@ -450,7 +443,7 @@ on main is no commit here; its tooltip says which.
 
 Changelog: 28-10-2026 13:48:22
 
-Fixed. On Windows the notifications named Python as their source (owner, 28-10-2026). When it starts, the app now
+Fixed. On Windows the notifications named Python as their source. When it starts, the app now
 registers its Windows app ID for the current user (HKCU\Software\Classes\AppUserModelId\Nexus.NexusReleases: the
 name Nexus Releases and its 128 px icon) and gives it to its process (__main__.py, windows_app_id), so its
 notifications and its taskbar button are Nexus Releases'. install.ps1 --uninstall removes the key; the installer
@@ -458,15 +451,14 @@ test stands it in with a folder (WPS_APP_ID_KEY), so no test writes the registry
 
 Changelog: 28-10-2026 13:40:41
 
-Fixed. On Windows no notification came when a build passed or failed, or a release was ready to pin (owner,
-28-10-2026): they went through notify-send, which Windows does not have. Without notify-send they now come from the
+Fixed. On Windows no notification came when a build passed or failed, or a release was ready to pin: they went through notify-send, which Windows does not have. Without notify-send they now come from the
 app's icon in the notification area (Qt's QSystemTrayIcon; main_window.py, tray_notify), as Windows' own
 notifications; a click on one, or on the icon, brings the window to the front, and the icon goes when the window
 closes. Linux keeps notify-send, as before.
 
 Changelog: 28-10-2026 13:15:16
 
-Added. Step 1 lists Nexus's own version as the row nexus, beside core (owner, 28-10-2026): the root VERSION and
+Added. Step 1 lists Nexus's own version as the row nexus, beside core: the root VERSION and
 CHANGELOG. It is ticked when the root CHANGELOG has entries since its last "Release x.y.z." entry, with the version
 their kinds ask for (the first release as it is). Apply writes the root VERSION alone (none of the checkout's copies,
 which are the other units') and the "Release x.y.z." entry; the commands commit and push and tag nothing: the push
@@ -475,15 +467,15 @@ nexus_commands. A checkout without a root VERSION has no such row.
 
 Changelog: 28-10-2026 13:04:40
 
-Fixed. The ticker showed the Windows Portable Suite's CI first while the BC250 suite's portal was being released
-(owner, 28-10-2026): every push starts every suite's CI. It now shows the runs of the suite ticked in the Portals
+Fixed. The ticker showed the Windows Portable Suite's CI first while the BC250 suite's portal was being released:
+every push starts every suite's CI. It now shows the runs of the suite ticked in the Portals
 column and Nexus's own (CI Nexus, Manual), not another suite's CI or releases (plan.py, suite_workflows and
 other_suites_workflows, from each run's workflow file). The GitHub build pill still counts every run of the push.
 
 Changelog: 28-10-2026 12:34:26
 
 Fixed. The commands after Bump portal and Retract told the Windows Portable Suite to test on a BC-250 with a
-check-release.sh it does not have (owner, 28-10-2026). For a suite whose SYSTEM is windows they now start its portal
+check-release.sh it does not have. For a suite whose SYSTEM is windows they now start its portal
 from the checkout on the handheld (portal/run.ps1 --windowed), and after the tag download the published release
 (gh release download) to install it as the portal's README says (plan.py, portal_run_script; portal_commands and
 withdraw_commands take it). The BC250 suite's commands are unchanged, byte for byte.
@@ -491,7 +483,7 @@ withdraw_commands take it). The BC250 suite's commands are unchanged, byte for b
 Changelog: 28-10-2026 12:15:41
 
 Added. A ticker between the header's pills and the tabs says where the workflow runs of the newest push stand
-(owner, 28-10-2026: no switching to the browser for it): for each run that is still going, its jobs done of all,
+(no switching to the browser for it): for each run that is still going, its jobs done of all,
 each job that runs with the step it is at and the time since it started, counted every second; a failed run names
 its job and step. Hover for every job, click to open the one that runs or failed (main_window.py, WorkflowTicker;
 plan.py, fetch_jobs and ticker_line). It reads the jobs every 10 seconds while a run goes, only with a gh login;
@@ -501,19 +493,19 @@ share their request (plan.github_get).
 Changelog: 28-10-2026 10:52:37
 
 Fixed. Step 2 offers a portal that was never tagged at its own version first, as step 1 offers an app's first
-release (owner, 28-10-2026; plan.py, portal_suggestion): the Windows Portable Suite's portal at 1.0.0 was offered
+release (plan.py, portal_suggestion): the Windows Portable Suite's portal at 1.0.0 was offered
 1.0.1 first, counted up from its VERSION as if 1.0.0 had been released.
 
 Changelog: 28-10-2026 10:47:39
 
 Added. The Portals column's title is drawn as a tab on its list, as the selected step's tab: a box as wide as the
-column with rounded top corners and the teal edge on top (owner, 28-10-2026; nexus_releases/style.py,
+column with rounded top corners and the teal edge on top (nexus_releases/style.py,
 TAB_TITLE_STYLESHEET). The columns sit twice the layout's spacing under the header's pills, where they sat one.
 
 Changelog: 28-10-2026 10:47:38
 
 Fixed. The checkboxes (the Release and Pin ticks, the Portals column, Amend, Wikis on the network) were dark on dark
-and hardly visible: they have a teal edge and a teal checkmark now (owner, 28-10-2026; nexus_releases/check.svg,
+and hardly visible: they have a teal edge and a teal checkmark now (nexus_releases/check.svg,
 CHECK_STYLESHEET), a disabled one the dimmed edge. Step 2's note "Nothing to pin" read as if the portal had to wait
 for a pin: while the portal's version has no tag it now says the portal can be released with the pins it has.
 
@@ -525,7 +517,7 @@ bare suite folder. Nothing changes in the code.
 
 Changelog: 27-10-2026 20:04:40
 
-Fixed. The window answers faster, on Windows most of all (owner, 27-10-2026: it was slow there, where starting a
+Fixed. The window answers faster, on Windows most of all (it was slow there, where starting a
 git process takes some 20 ms): reading the checkout started about 230 git processes, one after the other, on the
 window's own thread; now about 75, eight at a time. The tags and the new files are read once instead of once per
 app, the check for tags made before their bump reads every VERSION with one git cat-file, and so does step 1 for
@@ -538,7 +530,7 @@ the current file. It is read as UTF-8 now, as on Linux.
 
 Changelog: 27-10-2026 19:55:31
 
-Added. The suites are the window's first column (owner, 27-10-2026: in place of the chooser in the header), under
+Added. The suites are the window's first column (in place of the chooser in the header), under
 Portals: each suite by its portal's name and icon, with the tag of its portal's current version
 (bc250-bazzite's portal-v11.0.0, windows-portable's wp-portal-v0.1.0), and a tick on the one this window releases,
 always exactly one. A click on a row ticks that suite; the steps, the pins and the board tests follow it, and the
@@ -547,7 +539,7 @@ one suite.
 
 Changelog: 27-10-2026 18:14:02
 
-Added. Nexus Releases on Windows (owner, 27-10-2026: on every device): run.ps1 starts it from PowerShell with the
+Added. Nexus Releases on Windows (on every device): run.ps1 starts it from PowerShell with the
 checkout's .venv-windows (--list too), and install.ps1 adds a Start-menu entry and a Desktop shortcut that start it
 from the checkout, with install.sh's options (--no-desktop-shortcut, --uninstall, --uninstall --purge); install.sh on
 Windows, and tools/release.sh --install from Git Bash, point there. Its installer test is the Windows Portable Suite's
@@ -560,7 +552,7 @@ portal's portal-v10.1.0 for the Windows portal's last release and read no pins f
 
 Changelog: 27-10-2026 17:02:23
 
-Fixed. The window's icon (images/nexus-releases.webp) is the owner's new Nexus drawing again, a lossless WebP
+Fixed. The window's icon (images/nexus-releases.webp) is the new Nexus drawing again, a lossless WebP
 copy written by tools/make_icons.py; a PNG had taken its place, which the app did not load.
 
 Changelog: 26-10-2026 20:45:22
@@ -571,17 +563,16 @@ folder is made writable before it is removed (Windows refuses read-only files).
 
 Changelog: 26-10-2026 13:46:32
 
-Fixed. The tables' grid lines are the theme's thin dimmed-silver edge, as the border around a table (owner,
-26-10-2026: Qt's own lines were brighter and heavier).
+Fixed. The tables' grid lines are the theme's thin dimmed-silver edge, as the border around a table (Qt's own lines were brighter and heavier).
 
 Changelog: 26-10-2026 13:42:28
 
-Fixed. The portal version field on step 2 is wide enough for a version like 10.1.0 (owner, 26-10-2026: the
+Fixed. The portal version field on step 2 is wide enough for a version like 10.1.0 (the
 field cut the text off).
 
 Changelog: 26-10-2026 13:21:15
 
-Added. The window has Nexus's design, not the suite's theme (owner, 26-10-2026: a Nexus app follows Nexus):
+Added. The window has Nexus's design, not the suite's theme (a Nexus app follows Nexus):
 nexus_releases/style.py turns the Nexus page's colors (ink, silver, teal; nexus/docs/stylesheets/nexus.css) into a
 theme for core's widgets, which create_app(theme=NEXUS) sets; the selection and focus outlines are teal. The states
 (the working tree, a build, a release) keep the state family every app shares. The icon is the Nexus drawing: the
@@ -605,13 +596,13 @@ removes them; the settings and the command history start afresh under ~/.config/
 Changelog: 26-10-2026 11:55:20
 
 Fixed. Pin, a moved unreleased pin and Retract write the root's copy of apps.toml as well as the suite's, while
-there is one (owner, 26-10-2026: the portal-v10.0.0 commit stopped on check_manifest.py, which wants the copy the
+there is one (the portal-v10.0.0 commit stopped on check_manifest.py, which wants the copy the
 portals installed before the move read at a tag identical; nothing had written it since the move).
 
 Changelog: 26-10-2026 11:28:54
 
 Fixed. The commit command and the checks before it run the suite's manifest check at its place since the move,
-bc250-bazzite/tools/check_manifest.py (owner, 26-10-2026: the commit from the window stopped on the old path).
+bc250-bazzite/tools/check_manifest.py (the commit from the window stopped on the old path).
 
 Changelog: 26-10-2026 09:42:18
 
@@ -639,23 +630,23 @@ Fixed. The confirmation before tagging no longer mentions an approval on GitHub:
 Changelog: 21-10-2026 12:22:00
 
 Fixed. The line that says the portal's release is being built by GitHub (Bump portal and pin) is orange instead of
-blue (owner, 21-10-2026), like the other warnings that wait on something.
+blue, like the other warnings that wait on something.
 
 Changelog: 21-10-2026 11:42:36
 
-Added. The portal's icon under Test local apps warns when a portal is already open (owner, 21-10-2026): a second portal
+Added. The portal's icon under Test local apps warns when a portal is already open: a second portal
 never opens, starting it only brings the open window to the front, so the checkout would not be tested. It looks
 for the open portal without disturbing it, and does not start another.
 
 Changelog: 21-10-2026 11:39:11
 
-Added. Test local apps, on the Test on this board tab, has the portal as its first icon (owner, 21-10-2026): a click
+Added. Test local apps, on the Test on this board tab, has the portal as its first icon: a click
 starts it from the checkout (python -m bc250_portal in portal/, with the checkout's core), to try a change to the
 portal before its release, as the apps' icons do.
 
 Changelog: 21-10-2026 09:57:39
 
-Added. git push and git tag ask first (owner, 21-10-2026), with the commits or tags they send and the command.
+Added. git push and git tag ask first, with the commits or tags they send and the command.
 When the GitHub token on the machine is a gh login or a classic token, which reach every repository of the
 account, the question says so and points to a fine-grained token for this repository (plan.token_warning).
 Tests: tests/test_plan.py.
@@ -680,14 +671,14 @@ a tenth were left. Tests: tests/test_plan.py.
 
 Changelog: 20-10-2026 21:54:38
 
-Added. Record portal tour on the Test on this board tab (owner, 20-10-2026): it runs tools/record-tour.sh in the
+Added. Record portal tour on the Test on this board tab: it runs tools/record-tour.sh in the
 background, with its output in Logs, and records the portal's video tour from the checkout into
 ~/Videos/bc250-portal-tour-v<portal version>.mp4, then opens it in the video player. The button is off while it
 records; closing the window stops a recording. Tests: tests/test_plan.py.
 
 Changelog: 20-10-2026 20:21:21
 
-Added. The header is a row of pills of equal width, as the apps' status boxes (owner, 20-10-2026): Refresh (was a
+Added. The header is a row of pills of equal width, as the apps' status boxes: Refresh (was a
 small button), Working tree (Clean, Changed), GitHub build (Building, Passed, Failed, Offline, Limited; a click opens
 the run), GitHub API left (the requests left this hour) and GitHub status (Up, Problem; a click opens the status page).
 Tests: tests/test_main_window.py, tests/test_plan.py.
@@ -698,7 +689,7 @@ tests/test_plan.py.
 
 Changelog: 20-10-2026 10:16:46
 
-Added. Clearer names for a first release (owner, 20-10-2026): the tabs are 1. Release apps, 2. Pin and release
+Added. Clearer names for a first release: the tabs are 1. Release apps, 2. Pin and release
 Portal and 3. Retract app. A git tag button after git push runs tools/tag-release.sh with the tags of the step open:
 on tab 2 the portal's release, on the other tabs step 1's app releases that have no tag yet; it works once HEAD is
 pushed. A new tab, Test on this board, holds the tests of a release: Test app updates, Test Portal release and Test
@@ -707,7 +698,7 @@ Test local apps, the icons of the former Local app test tab. Tests: tests/test_p
 
 Changelog: 19-10-2026 17:58:49
 
-Added. GitHub status in the header, beside the build indicator (owner, 19-10-2026): a green dot while
+Added. GitHub status in the header, beside the build indicator: a green dot while
 githubstatus.com reports every part of GitHub up, a red dot while it reports a problem (an incident, or a part such
 as Actions or Pages degraded or down), gray while it is not known. Hover for the incident and the parts affected;
 a click opens https://www.githubstatus.com/. It looks every 5 minutes, and Refresh looks at once.
@@ -715,20 +706,19 @@ a click opens https://www.githubstatus.com/. It looks every 5 minutes, and Refre
 Changelog: 19-10-2026 02:46:23
 
 Added. git add, git commit and git push are buttons under the tabs, with the checks in between, so no command has
-to be typed or copied (owner, 19-10-2026). git add stages everything and sets the exec bits (tools/fix-modes.sh);
+to be typed or copied. git add stages everything and sets the exec bits (tools/fix-modes.sh);
 git commit runs check_versions.py and check_manifest.py first and commits only when they pass, with the message
 Apply or Bump portal filled in (or Amend, when their commands add to the unpushed release commit); git push runs
 tools/ci-local.sh first on Linux and pushes only when CI's jobs pass. Each button works only when it has something
-to do, and none while a command runs; the output shows in the Commands tab. Tagging stays a command. Renamed (owner,
-19-10-2026): the tabs Log 1 and Log 2 are Logs and Commands, Run from checkout is Local app test and 3. Withdraw is
+to do, and none while a command runs; the output shows in the Commands tab. Tagging stays a command. Renamed: the tabs Log 1 and Log 2 are Logs and Commands, Run from checkout is Local app test and 3. Withdraw is
 3. Retract, with its Withdraw button Retract; Test updates is Test app updates and Test release is Test Portal
 release.
 
 Changelog: 17-10-2026 14:01:24
 
 Fixed. The app's folder in the suite is apps/suite (was apps/suite-releases) and its package is suite_releases (was
-bc250_suite_releases): the suite's naming convention (owner, 17-10-2026), a short folder name and the package named
-after the app without the BC250 prefix; both names are the owner's. With the folder go its key in the portal
+bc250_suite_releases): the suite's naming convention, a short folder name and the package named
+after the app without the BC250 prefix. With the folder go its key in the portal
 ([checkout.suite]), its installer test, its tile icon and the path to check-release.sh; tools/release.sh starts it
 from there. The app keeps its name, its launcher bc250-release and its settings. A launcher written before the move
 points at the old folder: run apps/suite/install.sh again (or Install in the portal) after updating the checkout.
@@ -737,8 +727,7 @@ Changelog: 17-10-2026 10:34:20
 
 Added. Step 2 follows the releases it waits for on GitHub, from the runs the header's indicator already reads. The
 pin table has a GitHub column (no run seen, building, ready, failed) and Pin waits for a release that is still
-building, or says that its workflow failed, instead of failing on the checksum that is not there yet (owner,
-17-10-2026: Pin errored a few times because the packaging was not finished). A desktop notification says when
+building, or says that its workflow failed, instead of failing on the checksum that is not there yet (Pin errored a few times because the packaging was not finished). A desktop notification says when
 the release of an app to pin is ready, whether the run was seen running or not (one that starts and ends between
 two looks, or before the window opened, is told at the next look; each once), and when the portal's release is
 built. A line under the portal version says where the portal's own release stands: not tagged yet after Bump
@@ -757,14 +746,14 @@ Changelog: 17-10-2026 08:33:32
 Fixed. The logs are two tabs after the steps, each the whole tab area: Log 1, the log of the step last open (what
 Apply, Pin, Bump portal, Withdraw or an app started from the checkout wrote; a step that writes its log opens
 it), and Log 2, the command line with its output. Before, the step's log sat inside its tab above the command
-line, and the two flat boxes were hard to read (owner, 17-10-2026).
+line, and the two flat boxes were hard to read.
 
 Changelog: 17-10-2026 08:07:25
 
 Fixed. The two log boxes under the steps sit side by side, each the full height of that area: the step's own
 log (what Apply, Bump portal, Withdraw or a started app wrote; it follows the open tab) on the left, the command
 line with its output on the right. Before, the step's log sat inside its tab above the command line, and the two
-flat boxes were hard to read (owner, 17-10-2026). The line between them widens one; the line above gives both
+flat boxes were hard to read. The line between them widens one; the line above gives both
 more room.
 
 Changelog: 17-10-2026 07:44:51
@@ -772,7 +761,7 @@ Changelog: 17-10-2026 07:44:51
 Added. Apply makes the portal bump itself when the push of step 1 needs one (apps.toml changed since the last
 push: an app added, removed or moved, or a never-released pin moved along): portal/VERSION and its copies go to
 the lowest version CI accepts, with the portal's CHANGELOG entry listing the changed pins, and the log says so.
-Before, Apply only said that step 2's Bump portal had to come first, and the owner's release of 17-10-2026 was
+Before, Apply only said that step 2's Bump portal had to come first, and the release of 17-10-2026 was
 committed without it and failed ci-local on check_manifest. The portal release itself stays step 2.
 
 Changelog: 17-10-2026 06:41:05
@@ -787,7 +776,7 @@ Changelog: 17-10-2026 06:29:57
 
 Fixed. Pin no longer closes the window when tools/pin_app.py refuses an entry: it says so in the log ("not
 pinned (...)") and pins the others. And pin_app itself now adds the sha256 line a new app's entry lacks until its
-first release, which is what closed the window on the owner's Pin of fan-control-v0.1.0.
+first release, which is what closed the window on the Pin of fan-control-v0.1.0.
 
 Changelog: 16-10-2026 11:57:04
 
@@ -803,7 +792,7 @@ release only since the last refresh. A core that already holds its changes stays
 
 Changelog: 15-10-2026 23:22:38
 
-Added. Semantic versioning (owner's decision, 15-10-2026): the version step 1 offers first follows the CHANGELOG
+Added. Semantic versioning: the version step 1 offers first follows the CHANGELOG
 entries since the app's last tag, counted from that tag: Breaking. asks for a major release, Added. for a minor one,
 Fixed. (or an entry without a kind, from before the rule) for a patch; core's entries count for the apps that carry
 a core change. A VERSION bumped further already, or a first release, still comes first. Step 2 offers the higher of
@@ -821,7 +810,7 @@ both steps run tools/ci-local.sh first on Linux (tools/ci-local.sh && git push):
 Changelog: 15-10-2026 21:11:49
 
 A command line under the steps (command_line.py), in a splitter with them, so the commands a step shows run without a
-separate terminal (owner's request). A command runs with bash -lc in the checkout, in the folder the last cd left, and
+separate terminal. A command runs with bash -lc in the checkout, in the folder the last cd left, and
 its output streams in as it runs (color codes removed). Commands lists the commands the last Apply, Bump portal or
 Withdraw showed, without their comments, to put one on the line. Up and Down go through the history, kept in the
 settings (200 commands). Stop or Ctrl+C sends Ctrl+C to the command's own process group (setsid), so a job it started
@@ -869,7 +858,7 @@ The GitHub button uses the token of a gh login when there is one (GITHUB_TOKEN o
 
 Changelog: 15-10-2026 02:31:31
 
-No translations (owner's decision): core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
+No translations: core's create_app() no longer takes lang, and AppInfo no longer has languages; the app was English only already and stays so.
 
 Changelog: 14-10-2026 18:22:56
 
@@ -877,7 +866,7 @@ A test comment names Console Link without the BC250 prefix.
 
 Changelog: 13-10-2026 11:45:43
 
-Withdrawing a release (owner's decisions, 13-10-2026): tab 3. Withdraw. Withdraw marks an app's pinned release withdrawn in portal/apps.toml with the reason and adds a CHANGELOG entry to the app; Take back removes the mark; Test withdrawal runs check-release.sh local, so a board with the app installed shows the portal removing it; the commands for the rest (the GitHub release marked as a pre-release named Withdrawn: <tag>, then the portal release). Bump portal lists the withdrawals since the last push in the portal's CHANGELOG entry. plan.py: set_withdrawn, withdrawable (never the required app), withdraw, changed_withdrawals, withdraw_commands. Tests: the edit and its undo, the CHANGELOG entries, the minor bump, the commands, the tab.
+Withdrawing a release: tab 3. Withdraw. Withdraw marks an app's pinned release withdrawn in portal/apps.toml with the reason and adds a CHANGELOG entry to the app; Take back removes the mark; Test withdrawal runs check-release.sh local, so a board with the app installed shows the portal removing it; the commands for the rest (the GitHub release marked as a pre-release named Withdrawn: <tag>, then the portal release). Bump portal lists the withdrawals since the last push in the portal's CHANGELOG entry. plan.py: set_withdrawn, withdrawable (never the required app), withdraw, changed_withdrawals, withdraw_commands. Tests: the edit and its undo, the CHANGELOG entries, the minor bump, the commands, the tab.
 
 Changelog: 12-10-2026 23:09:42
 

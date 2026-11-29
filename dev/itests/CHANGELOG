@@ -6,7 +6,7 @@ a small suite of their own instead of the BC250 suite in the checkout.
 Changelog: 13-11-2026 21:08:01
 
 Fixed. The test of the suites in the checkout no longer names the Bazzite Console Suite: that repository is standalone
-(owner, 13-11-2026) and is not cloned into the checkout. The app did not change.
+and is not cloned into the checkout. The app did not change.
 
 Changelog: 13-11-2026 20:18:54
 
@@ -20,7 +20,7 @@ Version 0.2.1.
 Changelog: 13-11-2026 19:01:22
 
 Fixed. The tests that use the Windows Portable Suite skip in a checkout without it: the suite is a repository of its
-own (owner, 13-11-2026), cloned into the checkout as windows-portable/. The app did not change.
+own, cloned into the checkout as windows-portable/. The app did not change.
 
 Changelog: 04-11-2026 21:04:28
 
@@ -39,7 +39,7 @@ runner's PATH test uses this system's path separator.
 
 Changelog: 02-11-2026 00:49:20
 
-Added. Nexus Installer Tests, a Nexus app in dev/itests/ (owner, 02-11-2026: the tools for working on the suites
+Added. Nexus Installer Tests, a Nexus app in dev/itests/ (the tools for working on the suites
 are Nexus's, in one place): BC-250 Installer Tests moved out of the BC250 Bazzite Suite (tools/installer-tests/gui)
 and made every suite's. The header's Suite box lists the suites of the checkout whose installer tests run on this
 system, a Bazzite suite's .sh tests on Linux (bash, with fakeroot) and a Windows suite's .ps1 tests on Windows
@@ -48,7 +48,7 @@ system, a Bazzite suite's .sh tests on Linux (bash, with fakeroot) and a Windows
 icon (core's nexus.py; the development category icon it had is gone), and is never released (.checkout-only).
 install.sh writes the launcher, menu entry and Desktop icon for this checkout, and removes the earlier name's.
 Breaking. The app id is nexus-installer-tests (it was bc250-installer-test-gui) and the package installer_tests;
-the version stays 0.1.0 until the owner bumps it.
+the version stays 0.1.0 until it is bumped.
 
 Changelog: 26-10-2026 09:42:18
 
@@ -56,7 +56,7 @@ Fixed. run.sh finds the dev venv at the root of the repository, two levels above
 
 Changelog: 26-10-2026 01:04:02
 
-Fixed. A passed test shows the suite's green #2e7d32 (DESIGN.md's color families, owner, 26-10-2026).
+Fixed. A passed test shows the suite's green #2e7d32 (DESIGN.md's color families).
 
 Changelog: 19-10-2026 23:41:01
 
