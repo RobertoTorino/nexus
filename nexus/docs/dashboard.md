@@ -264,7 +264,7 @@ and the dashboard's tile does the same.
 **Nexus Deps** (`dev/deps/`) lists the Python packages and external tools of a suite's apps installed on this
 machine, which apps and features use them, and what is missing or must be updated; **Fix** installs that. On top,
 it shows whether a Bazzite update waits for you and every update the machine has: Bazzite's image, the Flatpaks,
-Homebrew, Rust and the development venv. It was the BC250 Bazzite Suite's Dependency Checker until
+Homebrew, Rust, the development venv and Xtreme Download Manager when it is in `~/.local/opt/xdm-app`. It was the BC250 Bazzite Suite's Dependency Checker until
 07-11-2026; it runs from the checkout, like every Nexus app. A suite's apps are checked from its catalog,
 `dev/deps/nexus_deps/catalogs/<suite>.toml` (`--suite` picks it). Nexus has none since the BC250 Bazzite Suite
 moved to a repository of its own with its catalog (14-11-2026): here it checks the machine's updates alone, and the
@@ -300,6 +300,12 @@ and `systemctl`, without root or the network).
 | Homebrew | `brew update`, then `brew outdated` (formulae and casks) | `brew upgrade` |
 | Rust | `rustup check` (the toolchains and rustup) | `rustup update` |
 | Python venv (.venv-linux) | `pip list --outdated` and a dry run of `requirements-dev.txt` | `pip install --upgrade` of the outdated packages within `requirements-dev.txt` |
+| Xtreme Download Manager, when it is in `~/.local/opt/xdm-app` | GitHub's latest release of `subhra74/xdm`, against the version in `lib/app/xdm-app.cfg` | `xdm_update.sh`: the release's Linux x64 archive, checked against GitHub's SHA-256, in place of the folder |
+
+Xtreme Download Manager (XDM) is no package. Its Linux release is one folder. Unpack the whole folder into
+`~/.local/opt/xdm-app` and link `~/.local/bin/xdm-app` to its `bin/xdm-app`. The card shows up when that folder is
+there. Quit XDM before **Update**, from its tray icon too. Update stops while XDM runs. XDM keeps its settings in
+`~/.local/share/xdm-app`, which Update leaves alone.
 
 **Update** on a card asks with its command and runs it in a window with its output; **Fix** runs every card's with
 the packages' and tools' fixes. A source whose tool is missing has no card; one that could not be checked (offline)

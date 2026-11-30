@@ -39,6 +39,12 @@ def settings_in_a_temp_folder(tmp_path):
 
 
 @pytest.fixture(autouse=True)
+def home_in_a_temp_folder(tmp_path, monkeypatch):
+    """No test looks in the user's own home folder: an XDM unpacked there would add a card and a request."""
+    monkeypatch.setenv("HOME", str(tmp_path / "home-of-the-test"))
+
+
+@pytest.fixture(autouse=True)
 def no_github_sign_in(monkeypatch):
     """No test asks gh for the machine's token: a request is unsigned unless the test gives one."""
     from nexus_deps import upstreams

@@ -113,7 +113,10 @@ WINDOWS_PORTABLE_CATEGORIES = {
     "gaming": "the owner's pictures of the handheld (29-10-2026), wide (2:1: 1024 x 512 down to 128 x 64): the tile and "
               "the wiki show them as they are, the window, program and Start-menu icons centered on a transparent "
               "square",
-    "utilities": "the owner's picture of a circuit board (01-11-2026), square (1024 x 1024 down to 128 x 128)",
+    "sustainable": "a copy of the earlier Utilities circuit board, so SSD Check kept its icon (30-11-2026), square "
+                   "(1024 x 1024 down to 128 x 128)",
+    "utilities": "the owner's blue circuit board, the Bazzite suites' Utilities picture (30-11-2026), square "
+                 "(1024 x 1024 down to 128 x 128)",
 }
 
 

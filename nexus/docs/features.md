@@ -13,6 +13,7 @@ Every app of every suite, and what each one does, side by side. A row is one app
 | [Portal](#portal) | [Portal](https://robertotorino.github.io/nexus/windows-portable-suite/portal/) |
 | **Sustainable** | |
 | [Test](#test) | [Windows Portable Test](https://robertotorino.github.io/nexus/windows-portable-suite/apps/test/) |
+| [SSD Check](#ssd-check) | [SSD Check](https://robertotorino.github.io/nexus/windows-portable-suite/apps/ssd/) |
 | **Gaming** | |
 | [PCSX2 Manager](#pcsx2-manager) | [PCSX2 Manager](https://robertotorino.github.io/nexus/windows-portable-suite/apps/pcsx2/) |
 | [PPSSPP Manager](#ppsspp-manager) | [PPSSPP Manager](https://robertotorino.github.io/nexus/windows-portable-suite/apps/ppsspp/) |
@@ -27,7 +28,6 @@ Every app of every suite, and what each one does, side by side. A row is one app
 | [SFTP Tools](#sftp-tools) | [sFTP Tools](https://robertotorino.github.io/nexus/windows-portable-suite/apps/sftp/) |
 | [USB HD Cam](#usb-hd-cam) | [USB HD Cam](https://robertotorino.github.io/nexus/windows-portable-suite/apps/hdcam/) |
 | [USB HD Control](#usb-hd-control) | [HD Controller](https://robertotorino.github.io/nexus/windows-portable-suite/apps/hdcontrol/) |
-| [SSD Check](#ssd-check) | [SSD Check](https://robertotorino.github.io/nexus/windows-portable-suite/apps/ssd/) |
 | [BIOS Reader](#bios-reader) | [BIOS Reader](https://robertotorino.github.io/nexus/windows-portable-suite/apps/bios/) |
 | [USB screen](#usb-screen) | [Smart Screen](https://robertotorino.github.io/nexus/windows-portable-suite/apps/smart/) |
 | [Support Checker](#support-checker) | [Support Checker](https://robertotorino.github.io/nexus/windows-portable-suite/apps/support/) |
@@ -59,6 +59,19 @@ Every app of every suite, and what each one does, side by side. A row is one app
 | Controller: test buttons, sticks, triggers, lights | ✓ |
 | Status line: live CPU, GPU and refresh rate | ✓ |
 | Reports: save a text report of the results | ✓ |
+
+### SSD Check
+
+| Feature | Portable |
+|---|:---:|
+| Health: wear, power cycles, power-on hours | ✓ |
+| Health: problems the drive reports | ✓ |
+| Specs: firmware, interface, host reads and writes | ✓ |
+| Speed: link, board link and rated read and write | ✓ |
+| Speed: a 1 GB read and write test | ✓ |
+| Drives: NVMe, SATA and USB, one at a time | ✓ |
+| Drives: memory cards | ✓ |
+| Screenshot: save the window as a PNG | ✓ |
 
 ### PCSX2 Manager
 
@@ -251,19 +264,6 @@ Every app of every suite, and what each one does, side by side. A row is one app
 | Firmware: check Sony's server, update over USB | ✓ |
 | Firmware: send a firmware file of your own | ✓ |
 | Profiles: show, back up, create, edit, clear (Edge) | ✓ |
-
-### SSD Check
-
-| Feature | Portable |
-|---|:---:|
-| Health: wear, power cycles, power-on hours | ✓ |
-| Health: problems the drive reports | ✓ |
-| Specs: firmware, interface, host reads and writes | ✓ |
-| Speed: link, board link and rated read and write | ✓ |
-| Speed: a 1 GB read and write test | ✓ |
-| Drives: NVMe, SATA and USB, one at a time | ✓ |
-| Drives: memory cards | ✓ |
-| Screenshot: save the window as a PNG | ✓ |
 
 ### BIOS Reader
 

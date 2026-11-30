@@ -1,3 +1,11 @@
+Changelog: 30-11-2026 14:41:04
+
+Added. A card for Xtreme Download Manager, when it is unpacked into ~/.local/opt/xdm-app.
+It compares the version in lib/app/xdm-app.cfg with GitHub's latest release of subhra74/xdm.
+Update runs nexus_deps/xdm_update.sh. It downloads the Linux x64 archive and checks it against GitHub's SHA-256.
+Then it puts the unpacked folder in place of the old one. It stops while XDM runs.
+XDM's settings in ~/.local/share/xdm-app stay. The Deps chapter of the wiki and the README say so.
+
 Changelog: 28-11-2026 11:51:20
 
 Fixed. The Check again button's icon is drawn 1.5 pixels heavier, so it matches the bold Fix beside it.

@@ -215,3 +215,93 @@ def test_every_source_says_what_update_does(tmp_path):
     run = Machine(image=(0, IMAGE_UPDATE), flatpak=FLATPAK, brew=BREW, rustup=RUSTUP, outdated=OUTDATED,
                   installed=INSTALLED, report=REPORT)
     assert all(source.about for source in system.read_sources(run, which, checkout(tmp_path)))
+
+
+def xdm_release(version: str = "9.0.13", **changes) -> str:
+    """GitHub's latest release of XDM as its API gives it: the Linux x64 archive among the other assets."""
+    name = f"xdm-app-{version}-linux-x64.tar.gz"
+    release = {"tag_name": version, "draft": False, "prerelease": False, "assets": [
+        {"name": f"xdm-app-{version}-linux-x64.flatpak", "digest": "sha256:" + "cd" * 32,
+         "browser_download_url": f"{system.XDM_DOWNLOADS}{version}/xdm-app-{version}-linux-x64.flatpak"},
+        {"name": name, "digest": "sha256:" + "ab" * 32,
+         "browser_download_url": f"{system.XDM_DOWNLOADS}{version}/{name}"}]}
+    release.update(changes)
+    return json.dumps(release)
+
+
+def xdm_folder(home: Path, version: str = "9.0.12") -> Path:
+    folder = home / system.XDM_DIR
+    (folder / "bin").mkdir(parents=True)
+    (folder / "bin" / "xdm-app").write_text("#!/bin/sh\n", encoding="utf-8")
+    (folder / "bin" / "xdm-app").chmod(0o755)
+    (folder / "lib" / "app").mkdir(parents=True)
+    (folder / system.XDM_CONFIG).write_text(
+        "[Application]\napp.mainmodule=xdm.app/xdm.app.AppMain\n\n[JavaOptions]\n"
+        f"java-options=-Djpackage.app-version={version}\njava-options=-XX:+UseG1GC\n", encoding="utf-8")
+    return folder
+
+
+def test_xdm_is_checked_against_githubs_latest_release_and_updated_from_its_archive(tmp_path):
+    """Xtreme Download Manager, unpacked into ~/.local/opt/xdm-app: the version its launcher was built as against
+    GitHub's latest release; Update takes the release's Linux x64 archive with the SHA-256 GitHub lists."""
+    assert system.parse_xdm_release(xdm_release()) == (
+        "9.0.13", f"{system.XDM_DOWNLOADS}9.0.13/xdm-app-9.0.13-linux-x64.tar.gz", "ab" * 32)
+    assert system.parse_xdm_release(xdm_release(prerelease=True)) == ("", "", "")
+    assert system.parse_xdm_release(xdm_release(tag_name="../9")) == ("", "", "")
+    assert system.parse_xdm_release("not json") == ("", "", "")
+    moved = json.loads(xdm_release())
+    moved["assets"][1]["browser_download_url"] = "https://evil.example/xdm-app-9.0.13-linux-x64.tar.gz"
+    assert system.parse_xdm_release(json.dumps(moved)) == ("", "", "")
+    unsigned = json.loads(xdm_release())
+    del unsigned["assets"][1]["digest"]
+    assert system.parse_xdm_release(json.dumps(unsigned)) == ("", "", "")
+    home = tmp_path / "home"
+    folder = xdm_folder(home)
+
+    def run(argv, **_kwargs):
+        assert argv[0] == "curl" and argv[-1] == system.XDM_RELEASES
+        return subprocess.CompletedProcess(argv, 0, xdm_release(), "")
+    source = system.check_xdm(run, home)
+    assert source.updates == (Update("xdm-app", "9.0.12", "9.0.13"),) and source.detail == "Latest: 9.0.13"
+    assert source.step.command == ("bash", str(system.XDM_UPDATE),
+                                   f"{system.XDM_DOWNLOADS}9.0.13/xdm-app-9.0.13-linux-x64.tar.gz", "ab" * 32,
+                                   str(folder))
+    assert not source.step.restart and system.XDM_UPDATE.is_file()
+    assert not system.check_xdm(lambda argv, **_k: subprocess.CompletedProcess(argv, 0, xdm_release("9.0.12"), ""),
+                                home).outdated                                     # the latest: nothing to do
+    (folder / system.XDM_CONFIG).unlink()
+    unknown = system.check_xdm(run, home)
+    assert unknown.updates[0].current == "unknown" and unknown.step and "not known" in unknown.note
+    offline = system.check_xdm(lambda argv, **_k: subprocess.CompletedProcess(argv, 6, "", "curl: (6) no host"), home)
+    assert offline.error == "GitHub could not be read: curl: (6) no host" and not offline.outdated
+    # a machine without ~/.local/opt/xdm-app has no such card
+    keys = [s.key for s in system.read_sources(run, lambda name: None, tmp_path, home=tmp_path / "empty")]
+    assert "xdm" not in keys
+    curl = lambda name: "/usr/bin/curl" if name == "curl" else None
+    assert "xdm" in [s.key for s in system.read_sources(run, curl, tmp_path, home=home)]
+
+
+def test_xdms_update_puts_the_checked_archive_in_the_folders_place(tmp_path):
+    """xdm_update.sh, run as Update runs it: the archive is checked against its SHA-256 and replaces the folder; a
+    wrong SHA-256 changes nothing."""
+    import hashlib
+    import tarfile
+
+    built = tmp_path / "built"
+    new = xdm_folder(built, "9.0.13").rename(built / "xdm-app-9.0.13")
+    archive = tmp_path / "xdm-app-9.0.13-linux-x64.tar.gz"
+    with tarfile.open(archive, "w:gz") as tar:
+        tar.add(new, arcname="xdm-app-9.0.13")
+    sha256 = hashlib.sha256(archive.read_bytes()).hexdigest()
+    folder = xdm_folder(tmp_path / "home")
+
+    def update(digest: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["bash", str(system.XDM_UPDATE), archive.as_uri(), digest, str(folder)],
+                              capture_output=True, text=True, timeout=60, check=False)
+    wrong = update("00" * 32)
+    assert wrong.returncode != 0
+    assert system.xdm_version((folder / system.XDM_CONFIG).read_text(encoding="utf-8")) == "9.0.12"
+    done = update(sha256)
+    assert done.returncode == 0, done.stderr
+    assert system.xdm_version((folder / system.XDM_CONFIG).read_text(encoding="utf-8")) == "9.0.13"
+    assert sorted(p.name for p in folder.parent.iterdir()) == ["xdm-app"]          # no work folder left beside it

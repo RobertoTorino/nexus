@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """What has a newer version on this machine besides the suite's apps (owner, 09-11-2026: Nexus Deps picks up every
 update system wide; it took over from tools/dev-updates.sh and its hourly timer): Bazzite's image, the Flatpaks,
-Homebrew's formulae and casks, the Rust toolchain and the checkout's development venv (.venv-linux).
+Homebrew's formulae and casks, the Rust toolchain, the checkout's development venv (.venv-linux) and Xtreme
+Download Manager when it is unpacked into ~/.local/opt/xdm-app (owner, 30-11-2026).
 
 Each source is asked with its own tool, without root; a source whose tool is not on the machine is left out.
 `brew update` fetches Homebrew's formulae first, else `brew outdated` only knows what the last fetch knew. A source
@@ -65,7 +66,7 @@ class Update:
 
 @dataclass(frozen=True)
 class Source:
-    key: str                            # "image", "flatpak", "brew", "rust" or "venv"
+    key: str                            # "image", "flatpak", "brew", "rust", "venv" or "xdm"
     name: str                           # the card's title
     updates: tuple[Update, ...] = ()
     held: tuple[Update, ...] = ()       # newer than the requirements allow (the venv): shown, not updated
@@ -344,6 +345,73 @@ def check_venv(run: Run, checkout: Path) -> Source:
 
 # --- Every source ---------------------------------------------------------------------------------------------
 
+# --- Xtreme Download Manager ----------------------------------------------------------------------------------
+
+XDM_NAME = "Xtreme Download Manager"
+XDM_DIR = ".local/opt/xdm-app"          # in the home folder: the release's folder, unpacked whole
+XDM_CONFIG = "lib/app/xdm-app.cfg"      # in it: the launcher's settings, with the version the release was built as
+XDM_RELEASES = "https://api.github.com/repos/subhra74/xdm/releases/latest"
+XDM_DOWNLOADS = "https://github.com/subhra74/xdm/releases/download/"
+XDM_UPDATE = Path(__file__).with_name("xdm_update.sh")
+XDM_ABOUT = ("<p>Xtreme Download Manager (XDM), a download manager. It is no package. Its Linux release is a "
+             f"folder, unpacked whole into <code>~/{XDM_DIR}</code>. <b>Update</b> takes the Linux x64 archive of "
+             "the latest release on GitHub (<code>subhra74/xdm</code>). It checks the archive against the SHA-256 "
+             "GitHub lists for it, unpacks it and puts it in the folder's place. Quit XDM first, from its tray icon "
+             "too. Its settings and downloads list are in <code>~/.local/share/xdm-app</code> and stay. Nothing needs "
+             "a restart.</p>")
+_XDM_VERSION = re.compile(r"[0-9][0-9A-Za-z.+-]*")
+
+
+def xdm_version(config: str) -> str:
+    """"9.0.12" of the launcher's line "java-options=-Djpackage.app-version=9.0.12", "" when it has none."""
+    found = re.search(r"^java-options=-Djpackage\.app-version=(\S+)\s*$", config, re.MULTILINE)
+    return found.group(1) if found else ""
+
+
+def parse_xdm_release(text: str) -> tuple[str, str, str]:
+    """(version, download URL, SHA-256) of the Linux x64 archive in GitHub's latest release of XDM; ("", "", "")
+    when the release is a draft or a pre-release, or has no such archive with a SHA-256 on GitHub's own address."""
+    try:
+        release = json.loads(text)
+    except ValueError:
+        return "", "", ""
+    if not isinstance(release, dict) or release.get("draft") or release.get("prerelease"):
+        return "", "", ""
+    version = str(release.get("tag_name") or "").removeprefix("v")
+    if not _XDM_VERSION.fullmatch(version):
+        return "", "", ""
+    name = f"xdm-app-{version}-linux-x64.tar.gz"
+    for asset in release.get("assets") or ():
+        if not isinstance(asset, dict) or asset.get("name") != name:
+            continue
+        url, digest = str(asset.get("browser_download_url") or ""), str(asset.get("digest") or "")
+        if url == f"{XDM_DOWNLOADS}{version}/{name}" and re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+            return version, url, digest.removeprefix("sha256:")
+    return "", "", ""
+
+
+def check_xdm(run: Run, home: Path) -> Source:
+    folder = home / XDM_DIR
+    done = run(["curl", "-fsSL", "--max-time", "30", "-H", "Accept: application/vnd.github+json", XDM_RELEASES],
+               capture_output=True, text=True, timeout=TIMEOUT)
+    if done.returncode != 0:
+        return Source("xdm", XDM_NAME, error=f"GitHub could not be read: {_tail(done)}", about=XDM_ABOUT)
+    latest, url, sha256 = parse_xdm_release(done.stdout)
+    if not latest:
+        return Source("xdm", XDM_NAME, error="XDM's latest release on GitHub has no Linux x64 archive with a SHA-256",
+                      about=XDM_ABOUT)
+    try:
+        installed = xdm_version((folder / XDM_CONFIG).read_text(encoding="utf-8", errors="replace"))
+    except OSError:
+        installed = ""
+    detail = f"Latest: {latest}"
+    if installed == latest:
+        return Source("xdm", XDM_NAME, about=XDM_ABOUT, detail=detail)
+    step = Step("xdm", f"XDM {latest} into ~/{XDM_DIR}", ("bash", str(XDM_UPDATE), url, sha256, str(folder)))
+    return Source("xdm", XDM_NAME, (Update("xdm-app", installed or "unknown", latest),), step=step, about=XDM_ABOUT,
+                  detail=detail, note="" if installed else "Its version is not known. Update installs the latest.")
+
+
 def _guarded(key: str, name: str, job: Callable[[], Source]) -> Source:
     try:
         return job()
@@ -354,7 +422,7 @@ def _guarded(key: str, name: str, job: Callable[[], Source]) -> Source:
 
 
 def read_sources(run: Run = subprocess.run, which: Which = shutil.which,
-                 checkout: Path = CHECKOUT) -> tuple[Source, ...]:
+                 checkout: Path = CHECKOUT, home: Path | None = None) -> tuple[Source, ...]:
     """Every source this machine has, asked at the same time; in a fixed order."""
     jobs: list[tuple[str, str, Callable[[], Source]]] = []
     if which("rpm-ostree"):
@@ -367,6 +435,9 @@ def read_sources(run: Run = subprocess.run, which: Which = shutil.which,
         jobs.append(("rust", "Rust", lambda: check_rust(run, rustup)))
     if (checkout / VENV / "bin" / "python").is_file():
         jobs.append(("venv", f"Python venv ({VENV})", lambda: check_venv(run, checkout)))
+    home = home or Path.home()
+    if (home / XDM_DIR / "bin" / "xdm-app").is_file() and which("curl"):
+        jobs.append(("xdm", XDM_NAME, lambda: check_xdm(run, home)))
     if not jobs:
         return ()
     with ThreadPoolExecutor(max_workers=len(jobs)) as pool:

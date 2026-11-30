@@ -1,3 +1,12 @@
+Changelog: 30-11-2026 14:52:26
+
+Fixed. tools/make_icons.py describes the Windows Portable Suite's new Utilities icon and the Sustainable icon kept from before.
+
+Changelog: 30-11-2026 14:47:59
+
+Fixed. tools/make_icons.py knows the Windows Portable Suite's Sustainable category icon. For now it is a copy of Utilities'.
+The Apps and features chapter lists SSD Check under Sustainable, as the suite's portal does.
+
 Changelog: 29-11-2026 20:46:27
 
 Fixed. The CHANGELOG entries no longer say who asked for a change, made a picture or owns a test device.
