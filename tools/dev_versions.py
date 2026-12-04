@@ -197,7 +197,7 @@ def set_version(root: Path, key: str, version: str = "", notes: str = "", base: 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("app", nargs="?", help="the dev app's folder (dash, nrt, demo, itests, sounds)")
+    parser.add_argument("app", nargs="?", help="the dev app's folder (dash, nrt, itests, sounds)")
     parser.add_argument("version", nargs="?", default="", help="x.y.z; default: the version offered")
     parser.add_argument("--notes", default="", help="a sentence after Version x.y.z. in its CHANGELOG entry")
     args = parser.parse_args(argv)

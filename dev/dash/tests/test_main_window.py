@@ -34,13 +34,13 @@ def test_the_checkout_has_the_suites_and_the_nexus_apps(bazzite_checkout):
         assert checkout.suite_system(CHECKOUT, "windows-portable") == "windows"
         assert checkout.here(CHECKOUT, "windows-portable", "win32")
     apps = checkout.dev_apps(CHECKOUT)
-    assert [app.key for app in apps] == ["nrt", "demo", "deps", "itests", "sounds"]   # the release tool, then by name
-    assert [app.name for app in apps] == ["Nexus Release Tool", "Nexus Demo Recorder", "Nexus Deps",
+    assert [app.key for app in apps] == ["nrt", "deps", "itests", "sounds"]   # the release tool, then by name
+    assert [app.name for app in apps] == ["Nexus Release Tool", "Nexus Deps",
                                           "Nexus Installer Tests", "Nexus Sound Lab"]
     assert all(app.icon is not None and app.icon.is_file() for app in apps)
     # Nexus Deps checks a Bazzite machine: it has run.sh alone
     assert all(app.script.is_file() for app in apps if not (checkout.WINDOWS and app.key == "deps"))
-    assert apps[1].log.name == "demo.log"
+    assert apps[1].log.name == "deps.log"
 
 
 def test_the_window_lists_the_apps_then_the_suites_tools(qapp, bazzite_checkout):
@@ -49,15 +49,15 @@ def test_the_window_lists_the_apps_then_the_suites_tools(qapp, bazzite_checkout)
 
     assert window.windowTitle() == APP_NAME
     names = [window.tiles.item(i).text() for i in range(window.tiles.count())]
-    assert names == ["Nexus Release Tool", "Nexus Demo Recorder", "Nexus Deps", "Nexus Installer Tests",
+    assert names == ["Nexus Release Tool", "Nexus Deps", "Nexus Installer Tests",
                      "Nexus Sound Lab", "Portal video tour", "Apps video tour", "Convert icons", "Close issues", "Dev app versions"]
     assert window.suite_box.currentText() == "Bz Suite" and settings.value(SUITE_KEY) is None
     enabled = [bool(window.tiles.item(i).flags() & Qt.ItemFlag.ItemIsEnabled) for i in range(window.tiles.count())]
     # Nexus Deps: no catalog for the suite (Nexus has none since 14-11-2026), and no run.ps1 on Windows
     if sys.platform == "win32":
-        assert enabled == [True, True, False, True, True, False, False, True, True, True]
+        assert enabled == [True, False, True, True, False, False, True, True, True]
     else:
-        assert enabled == [True, True, False, True, True, True, True, True, True, True]
+        assert enabled == [True, False, True, True, True, True, True, True, True]
     window.close()
 
 
@@ -112,10 +112,9 @@ def test_a_click_on_an_app_starts_it_with_the_suite_and_says_so(qapp, bazzite_ch
 
     window.click(tiles["Nexus Release Tool"].data(Qt.ItemDataRole.UserRole))
     window.click(tiles["Nexus Installer Tests"].data(Qt.ItemDataRole.UserRole))
-    window.click(tiles["Nexus Demo Recorder"].data(Qt.ItemDataRole.UserRole))
     window.click(tiles["Nexus Deps"].data(Qt.ItemDataRole.UserRole))
 
-    assert started == [("nrt", ("--suite", "bz")), ("itests", ("--suite", "bz")), ("demo", ()),
+    assert started == [("nrt", ("--suite", "bz")), ("itests", ("--suite", "bz")),
                        ("deps", ("--suite", "bz"))]
     assert "Nexus Release Tool" in window.output.toPlainText() and "started from" in window.output.toPlainText()
 

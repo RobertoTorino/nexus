@@ -1,3 +1,14 @@
+Changelog: 04-12-2026 02:45:35
+
+Fixed. tools/check_versions.py skips a hidden folder in dev/ and in a suite's apps/. A stray .ruff_cache there
+was reported as a folder with no VERSION file, which stops NRT's workflow.
+
+Changelog: 03-12-2026 15:36:05
+
+Breaking. Nexus Demo Recorder is dropped (owner, 3 December 2026). dev/demo, its CI entry, its icon copies in
+tools/make_icons.py and its packages in requirements-dev.txt (obsws-python, dbus-fast) are gone, with its chapter
+on the Nexus page.
+
 Changelog: 30-11-2026 14:52:26
 
 Fixed. tools/make_icons.py describes the Windows Portable Suite's new Utilities icon and the Sustainable icon kept from before.

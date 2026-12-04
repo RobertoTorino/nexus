@@ -1,3 +1,7 @@
+Changelog: 03-12-2026 15:36:05
+
+Breaking. The Nexus Demo Recorder tile is gone: the app is dropped (owner, 3 December 2026).
+
 Changelog: 15-11-2026 00:01:07
 
 Fixed. The help and comments name no BC250 suite folder (the suite has a repository of its own since 14-11-2026). The

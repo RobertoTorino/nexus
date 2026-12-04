@@ -57,7 +57,6 @@ own that keeps running when the dashboard closes; the suite goes along where the
 | Tile | What it opens |
 |---|---|
 | **Nexus Release Tool** | The release front end: a release's versions, CHANGELOG entries, pins and portal bump, and the board checks ([Releases](releases.md)). |
-| **Nexus Demo Recorder** | A portal installation recorded with OBS ([below](#demo-recorder)): a Bazzite suite's on Linux, the Windows Portable Suite's on Windows. |
 | **Nexus Deps** | A suite's Python packages and tools on this machine, what is missing or outdated, and Fix for it ([below](#deps)). Off for a suite without a catalog. |
 | **Nexus Installer Tests** | A suite's installer tests, one at a time ([below](#installer-tests)). |
 | **Nexus Sound Lab** | Short sound effects for the suites' windows, made from sliders ([below](#sound-lab)). |
@@ -171,57 +170,6 @@ every app of the category, the portal's tiles and the wiki. The suite's `icons/c
 The dialog shows the current icons of the chosen category; **Convert and copy to the apps** runs
 `tools/sync_icons.py` on the suite, whose output shows in the dialog; the icons and their copies are changed in the
 checkout, for you to review and commit. A suite without `icons/categories.toml` has the tile off.
-
-## Demo Recorder
-
-The **Nexus Demo Recorder** (`dev/demo/`) records a demo of a portal installation with OBS: a portal release
-extracted in Downloads (found by itself; **Find in Downloads** looks again, **Choose folder…** takes another, or a
-suite's folder in a checkout), or, without one, a Bazzite suite in this checkout, whose `portal/install.sh`
-installs the released apps from the checkout's source (Nexus holds none since the BC250 Bazzite Suite moved to a
-repository of its own, with its own copy of the recorder). `dev/demo/run.sh` and `dev/demo/install.sh` start and
-install it on their own.
-
-On Windows it records the Windows Portable Suite's portal: a portal release (`wp-portal-v<x.y.z>.zip`) extracted in
-Downloads, or chosen with **Choose folder…**. There is no install from the checkout on Windows: the portal's program
-is built when it is released. The installer (`install.ps1`) runs in a PowerShell window of its own, the portal it
-opens afterwards is the installed `Windows-Portable-Suite.exe`, and Ctrl+Alt+F12 is a hot key of Windows' own.
-OBS is OBS Studio for Windows (`winget install OBSProject.OBSStudio`), found in Program Files. `dev\demo\run.ps1`
-starts it on its own, and the dashboard's tile does the same.
-
-Before you record, have:
-
-- **The checkout's venv** with `requirements-dev.txt` installed: it brings the OBS WebSocket client (`obsws-python`)
-  and, for Linux, the desktop portal's client (`dbus-fast`).
-- **OBS Studio 30 or newer**, running, which has WebSocket 5.3 built in: the recorder sets the recordings folder
-  through it. On Bazzite the flatpak `com.obsproject.Studio` (or an `obs` on the PATH); on Windows
-  `winget install OBSProject.OBSStudio`. **Open OBS** starts it.
-- **In OBS, a scene with a screen-capture source** (Wayland: Screen Capture through PipeWire; Windows: Display
-  Capture of the screen the portal shows on) whose preview shows your desktop.
-- **OBS's WebSocket server on:** Tools, WebSocket Server Settings, **Enable WebSocket server**, with a password.
-  Note the port (4455 unless you changed it) and the password for step 1.
-- **A portal release:** on Linux an extracted portal release of a Bazzite suite in Downloads, or the suite in this
-  checkout; on Windows an extracted Windows Portable Suite portal release (`wp-portal-v<x.y.z>.zip`) in Downloads.
-  **Open the releases page** goes to them.
-- **A clean system for a fresh install:** the portal not installed, and the app you want to show not installed.
-  The recorder checks both and keeps **Start recording and install portal** off until they are gone.
-- **On Linux:** a terminal emulator (Konsole, GNOME Terminal, Ptyxis, Xfce Terminal, foot, Alacritty, kitty or
-  xterm, or the one `$TERMINAL` names) for the installer and its password prompts, and a desktop whose portal
-  offers global shortcuts (KDE Plasma, as on Bazzite) for the stop shortcut.
-- **On Windows:** Ctrl+Alt+F12 not taken by another program (the recorder says so when it is), and the recorder
-  run as your own user, not as administrator: the portal's installer refuses an administrator.
-
-1. **OBS setup:** OBS needs a scene with a screen-capture source (on Wayland, Screen Capture through PipeWire; on
-   Windows, Display Capture) and its WebSocket server enabled (Tools, WebSocket Server Settings); **Setup
-   instructions** has the steps. Enter the port and the password and **Test connection**: the recordings go to
-   `~/Videos/demos` (on Windows, `Videos\demos` in your user folder).
-2. **Portal release and app:** the release and the optional app to show; the portal and that app must not be
-   installed yet, since the demo is a fresh install.
-3. **Record:** **Start recording and install portal** starts the OBS recording and the portal's installer in a
-   terminal, for its output and its password prompts (on Windows a PowerShell window); the window hides. Once the
-   installer is done the portal opens: show BC-250 Bazzite Test (on Windows, Windows Portable Test), install the
-   chosen app and open it. The global shortcut the window named
-   (Ctrl+Alt+F12 by default) stops the recording and brings the window back; **Recent recordings…** lists the
-   videos and plays one.
 
 ## Installer tests
 

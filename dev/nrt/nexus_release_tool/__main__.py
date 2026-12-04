@@ -8,11 +8,12 @@ import shutil
 import sys
 from pathlib import Path
 
-from bc250_core import __version__ as CORE_VERSION, instance
+from bc250_core import __version__ as CORE_VERSION, applog, instance
 from bc250_core.app import create_app, exec_app
-from bc250_core.platform import data_home
+from bc250_core.platform import data_home, private
 from bc250_core.settings import open_settings
 from PyQt6.QtCore import QSettings
+from PyQt6.QtWidgets import QMessageBox
 
 from . import APP_ID, APP_NAME, INFO, ROOT, __version__
 from .style import NEXUS
@@ -60,6 +61,25 @@ def take_earlier_settings(new: Path) -> bool:
     return True
 
 
+_showing = False        # one box at a time: a timer that keeps failing would stack them
+
+
+def show_error(kind, value, tb) -> None:
+    """An error no code caught: on stderr and in a box, and the tool goes on. The box names the error only; the log
+    has where it happened."""
+    global _showing
+    sys.__excepthook__(kind, value, tb)
+    if _showing:
+        return
+    _showing = True
+    try:
+        QMessageBox.critical(None, APP_NAME, f"Something went wrong in {APP_NAME}:\n\n"
+                                             f"{kind.__name__}: {private(str(value))}\n\n"
+                                             f"The log has the details:\n{private(applog.log_file(APP_ID))}")
+    finally:
+        _showing = False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="nexus_release_tool", description=f"{APP_NAME} {__version__}")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__} (core {CORE_VERSION})")
@@ -68,6 +88,10 @@ def main() -> int:
     windows_app_id()                                # before the first window: Windows reads it then
     take_earlier_settings(settings_file())          # before open_settings() reads them
     app = create_app(INFO, qt_args, theme=NEXUS)           # Nexus's design, not a suite's theme
+    # PyQt6 ends the whole app on SIGABRT when a slot raises and Python's own hook is in place. The tool may be
+    # mid-release: the log takes the error, the box shows it, and the window stays.
+    sys.excepthook = show_error
+    applog.setup(APP_ID, private=True)                     # the user's folders as ~: no user name in the log
     if instance.already_running(INFO.app_id):       # a double-click on the Desktop icon starts it twice
         return 0
     # With the menu entry of install.sh, the desktop file name gives the window its icon in the task bar. Without

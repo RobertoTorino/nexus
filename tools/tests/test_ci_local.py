@@ -70,7 +70,7 @@ def test_expressions_and_selection():
     assert [j.name for j in ci_local.selected(jobs, ["nexus-pytest/tools"])] == ["nexus-pytest/tools"]
     assert [j.name for j in ci_local.selected(jobs, ["nexus-shell"])] == ["nexus-shell"]
     assert [j.name for j in ci_local.selected(jobs, ["nexus-pytest"])] == [
-        "nexus-pytest/core", "nexus-pytest/tools", "nexus-pytest/dev/dash", "nexus-pytest/dev/demo",
+        "nexus-pytest/core", "nexus-pytest/tools", "nexus-pytest/dev/dash",
         "nexus-pytest/dev/deps", "nexus-pytest/dev/itests", "nexus-pytest/dev/nrt", "nexus-pytest/dev/sounds"]
     assert ci_local.selected(jobs, []) == jobs
 

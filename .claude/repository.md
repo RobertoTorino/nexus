@@ -77,8 +77,7 @@ The root keeps what is Nexus's:
   the one door to them (its tiles start the other Nexus apps and open the chosen suite's video tours and icons;
   manual: the Nexus page's Dashboard chapter); `dev/nrt/` is the **Nexus
   Release Tool** (NRT), the release front end (see [releases.md](releases.md)), with `install.ps1` and `run.ps1` for Windows; its manual is the
-  Nexus page's Releases chapter; `dev/demo/` is **Nexus Demo Recorder** (a portal installation recorded with OBS,
-  a Bazzite suite's on Linux and the Windows Portable Suite's on Windows, with `run.ps1`); `dev/itests/` is **Nexus
+  Nexus page's Releases chapter; `dev/itests/` is **Nexus
   Installer Tests** (a suite's installer tests one at a time);
   `dev/sounds/` is **Nexus Sound Lab** (short sound effects for the suites' windows, such as the tick when the
   controller moves the focus, made from sliders and saved as WAV; owner, 03-11-2026); `dev/deps/` is **Nexus Deps**

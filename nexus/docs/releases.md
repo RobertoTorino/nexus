@@ -44,6 +44,9 @@ powershell -ExecutionPolicy Bypass -File dev\nrt\install.ps1 --uninstall # remov
 From Git Bash, `tools/nrt.sh` and `tools/nrt.sh --install` do the same. `--uninstall --purge` also removes
 the settings.
 
+When something goes wrong that the tool did not expect, a box names the error and the window stays open. The details
+are in the tool's log, `~/.local/share/nexus-release-tool/nexus-release-tool.log`.
+
 ## The Nexus release
 
 A Nexus release is the one release of the repository: Nexus's version with the suite ticked in the first column,

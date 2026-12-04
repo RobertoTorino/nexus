@@ -70,6 +70,11 @@ def _suites():
 suites = _suites()
 
 
+def folders(parent: Path) -> list[Path]:
+    """The app folders in *parent*, sorted. A hidden one is a tool's cache (.ruff_cache), not an app."""
+    return sorted(p for p in parent.iterdir() if p.is_dir() and not p.name.startswith("."))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--suite", metavar="NAME", help="only this suite's folders, besides core and dev/")
@@ -89,9 +94,9 @@ def main(argv: list[str] | None = None) -> int:
         errors.append("VERSION: no VERSION file at the root (Nexus's version)")
     elif not re.fullmatch(r"\d+\.\d+\.\d+", nexus.read_text(encoding="utf-8").strip()):
         errors.append(f"VERSION: {nexus.read_text(encoding='utf-8').strip()!r} is not x.y.z")
-    units = [ROOT / "core", *sorted(p for p in (ROOT / "dev").glob("*") if p.is_dir())]   # the Nexus apps
+    units = [ROOT / "core", *folders(ROOT / "dev")]             # the Nexus apps
     for suite in chosen:                        # each suite: its portal, apps and Installer Tests
-        units += [suite / "portal", *sorted(p for p in (suite / "apps").iterdir() if p.is_dir())]
+        units += [suite / "portal", *folders(suite / "apps")]
         if (suite / "tools" / "installer-tests" / "gui").is_dir():
             units.append(suite / "tools" / "installer-tests" / "gui")
     for unit in units:

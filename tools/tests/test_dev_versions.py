@@ -101,4 +101,4 @@ def test_a_pushed_version_is_history(tmp_path):
 
 def test_the_real_dev_apps_are_listed():
     keys = [app.key for app in dev_versions.dev_apps()]
-    assert {"dash", "demo", "itests", "nrt", "sounds"} <= set(keys)
+    assert {"dash", "itests", "nrt", "sounds"} <= set(keys)

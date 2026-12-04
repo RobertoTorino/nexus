@@ -1,3 +1,10 @@
+Changelog: 04-12-2026 02:45:35
+
+Fixed. An error no code caught no longer ends NRT on SIGABRT. PyQt6 ends the app when a slot raises and Python's
+own error hook is in place. NRT now has its own hook. A box names the error, the log has the details and the window
+stays open. The log is ~/.local/share/nexus-release-tool/nexus-release-tool.log, with the home folder written
+as ~. The Releases page says so.
+
 Changelog: 15-11-2026 00:01:07
 
 Fixed. The tool opens in a checkout without a suite (Nexus since the BC250 Bazzite Suite moved to a repository of its

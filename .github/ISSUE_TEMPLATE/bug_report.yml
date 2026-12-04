@@ -10,7 +10,6 @@ body:
       options:
         - Nexus Dashboard
         - Nexus Release Tool
-        - Nexus Demo Recorder
         - Nexus Deps
         - Nexus Installer Tests
         - Nexus Sound Lab

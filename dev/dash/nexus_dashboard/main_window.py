@@ -44,7 +44,7 @@ LOCAL_LOG_DIR = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
 ABOUT = ("One door to the tools for working on the suites. The first tiles are the Nexus apps of this checkout, "
          "each a window of its own that keeps running when the dashboard closes: Nexus Release Tool (a release's "
          "versions, CHANGELOG entries, pins and the board checks), Nexus Installer Tests (a suite's installer tests "
-         "one at a time), Nexus Demo Recorder (a portal installation recorded with OBS) and Nexus Sound Lab (short "
+         "one at a time) and Nexus Sound Lab (short "
          "sound effects for the windows, made from sliders and saved as WAV).\n\n"
          "The other tiles work on the suite chosen in the header: Portal video tour and Apps video tour record the "
          "suite's tours from this checkout (its tools/record-tour.sh and record-app-tour.sh), Convert icons makes "
